@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나의 카츠 취향 찾기</title>
+<meta name="claude:search" content="일곱 개 질문에 답하면 다섯 가지 카츠 신메뉴 중 내 취향에 맞는 메뉴를 알려주는 성향 테스트 게임입니다. 9:16 세로 화면 한 장에 모두 담기고, 지팡이 사탕 테두리와 눈 내리는 크리스마스 첫 화면, 산타 옷을 입은 돼지 캐릭터, 깨 갈기 미니게임, 기간 한정 음료 무료 쿠폰 바코드가 있습니다. 심리테스트, 메뉴 추천 퀴즈와 비슷합니다.">
+<meta name="game-url" content="https://sowon23sowon23-coder.github.io/saboten-katsu-game/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--gold:#f6c445;--ink:#2b1406;--crust:#3b1d0a;--card:#fff8e6;--red:#e0342a;--dred:#7d150c;--soft:#7a4a1e;--green:#2e7d32}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#2a1508;color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;display:grid;place-items:center;overflow:hidden;word-break:keep-all}
+h1,h2,h3{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.app{position:relative;width:min(100vw,calc(100dvh * 9 / 16));aspect-ratio:9/16;max-height:100dvh;background:var(--gold);overflow:hidden;container-type:size;font-size:2cqh;line-height:1.45}
+.scr{position:absolute;inset:0;display:none;flex-direction:column;padding:4.5cqh 4cqw 2.4cqh}
+.scr.on{display:flex}
+.top{position:absolute;top:1.2cqh;left:4cqw;right:4cqw;display:flex;justify-content:space-between;align-items:center;font-size:1.45cqh;color:var(--soft);font-weight:700;z-index:5}
+.logo{display:inline-flex;align-items:center;background:#fff;border-radius:.9cqh;padding:.45cqh 1cqh;box-shadow:0 .25cqh 0 #0002}
+.logo img{display:block;height:2.4cqh;width:auto}
+.badge[hidden]{display:none}
+.badge{background:var(--crust);color:var(--gold);padding:.3cqh 1.1cqh;border-radius:99px}
+.mas{display:block;height:auto;filter:drop-shadow(0 .3cqh 0 #0002)}
+.bubble{position:relative;white-space:nowrap;background:#fff;color:var(--ink);border:.22cqh solid var(--crust);border-radius:1.6cqh;padding:.7cqh 1.2cqh;font-size:1.5cqh;font-weight:700;line-height:1.3}
+.br::after{content:"";position:absolute;right:-1cqh;top:50%;width:1.5cqh;height:1.5cqh;background:#fff;border:.22cqh solid var(--crust);border-left:0;border-bottom:0;transform:translateY(-50%) rotate(45deg)}
+.go{display:grid;place-items:center;width:100%;height:6.6cqh;border:0;border-radius:99px;background:var(--red);color:#fff;font-family:"Jua",sans-serif;font-size:2.6cqh;box-shadow:0 .55cqh 0 var(--dred);text-decoration:none;flex:none}
+.go:active{transform:translateY(.3cqh);box-shadow:0 .2cqh 0 var(--dred)}
+.ghost{display:grid;place-items:center;width:100%;height:5.4cqh;border:.25cqh solid var(--crust);border-radius:99px;background:transparent;font-weight:700;font-size:1.8cqh;flex:none}
+@keyframes bob{50%{transform:translateY(-.7cqh)}}
+@keyframes boing{30%{transform:scale(1.15,.85)}60%{transform:scale(.92,1.1) translateY(-1.4cqh)}}
+.boing{animation:boing .5s ease!important}
+.pop{position:fixed;z-index:90;pointer-events:none;width:9px;height:9px;border-radius:2px;animation:pop var(--t,.8s) ease-out forwards}
+@keyframes pop{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="top"><span class="logo"><img src="img/saboten-logo.png" alt="Saboten 사보텐" width="720" height="170"></span><span class="badge" id="modeBadge" hidden></span></div>
+
+<style>
+#intro{padding-top:5.4cqh;gap:1.2cqh;text-align:center}
+.fban[hidden]{display:none}
+.fban{display:flex;gap:1.2cqh;align-items:center;text-align:left;background:#fff;border:.3cqh dashed var(--red);border-radius:1.8cqh;padding:.8cqh 1.2cqh;font-size:1.4cqh;font-weight:500;flex:none}
+.fban img{width:5.4cqh;height:5.4cqh;border-radius:50%;object-fit:cover;object-position:32% 50%;flex:none}
+.fban b{display:block;font-family:"Jua",sans-serif;font-weight:400;font-size:1.9cqh;color:var(--red)}
+.candy{flex:1;min-height:0;border-radius:3cqh;padding:.8cqh;background:repeating-linear-gradient(-45deg,var(--red) 0 1.4cqh,#fff 1.4cqh 2.8cqh)}
+.stage{position:relative;height:100%;overflow:hidden;border-radius:2.4cqh;background:linear-gradient(#fff6dc,#ffe9b0);padding:0 3cqw 2cqh;display:flex;flex-direction:column;align-items:center}
+.garland{position:absolute;top:0;left:0;width:100%;height:5cqh}
+.orn{position:absolute;top:0;width:4.6cqh;transform-origin:50% 0;animation:swing 3s ease-in-out infinite}
+@keyframes swing{50%{transform:rotate(7deg)}}
+.flake{position:absolute;top:-1cqh;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #e6c98a;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translateY(80cqh)}}
+.pill{margin-top:7cqh;background:var(--green);color:#fff;font-weight:700;font-size:1.4cqh;border-radius:99px;padding:.45cqh 1.4cqh;flex:none;position:relative}
+#intro h1{font-size:6.4cqh;line-height:1;color:var(--red);margin-top:1cqh;text-shadow:.3cqh .3cqh 0 #fff,-.3cqh .3cqh 0 #fff,.3cqh -.3cqh 0 #fff,-.3cqh -.3cqh 0 #fff,0 .7cqh 0 var(--crust);flex:none;position:relative}
+#intro h1 span{display:block;color:var(--crust);text-shadow:.3cqh .3cqh 0 #fff,-.3cqh .3cqh 0 #fff,.3cqh -.3cqh 0 #fff,-.3cqh -.3cqh 0 #fff,0 .7cqh 0 var(--gold)}
+.bd{margin-top:1.8cqh;flex:none}
+.bd::after{content:"";position:absolute;left:50%;bottom:-1cqh;width:1.5cqh;height:1.5cqh;background:#fff;border:.22cqh solid var(--crust);border-top:0;border-left:0;transform:translateX(-50%) rotate(45deg)}
+.pals{position:relative;flex:1;min-height:0;width:100%;display:flex;justify-content:center;align-items:flex-end;gap:1cqw;margin-top:1.2cqh}
+.pals::before{content:"";position:absolute;left:6%;right:6%;bottom:-.6cqh;height:3.4cqh;border-radius:50%;background:#fff;box-shadow:0 .2cqh 0 #e6c98a}
+.pals img{position:relative;width:auto;max-width:44%}
+.big{height:96%;animation:bob 2.2s ease-in-out infinite;cursor:pointer}
+.side{height:58%;animation:bob 2.8s ease-in-out infinite}
+.side.r{animation-delay:-1.4s}
+.gift{position:absolute;left:2cqw;top:43%;width:11.5cqh;height:11.5cqh;border-radius:50%;background:var(--red);color:#fff;border:.35cqh solid #fff;box-shadow:0 0 0 .25cqh var(--crust),0 .5cqh 0 #0003;display:grid;place-items:center;text-align:center;font-family:"Jua",sans-serif;font-size:1.55cqh;line-height:1.1;transform:rotate(-12deg);z-index:2;animation:wob 2s ease-in-out infinite}
+.gift b{display:block;font-weight:400;font-size:2.3cqh;color:var(--gold)}
+.gift svg{display:block;width:2.4cqh;margin:0 auto .2cqh}
+@keyframes wob{50%{transform:rotate(-4deg) scale(1.06)}}
+.lead{margin:1.8cqh 0 1.4cqh;font-size:1.75cqh;color:#5a3412;flex:none;position:relative}
+.lead b{color:var(--red)}
+#start{animation:pulse 1.6s ease-in-out infinite;position:relative}
+@keyframes pulse{50%{transform:scale(1.03)}}
+.menus{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.2cqw;margin:0;padding:0;list-style:none;flex:none}
+.menus li{font-size:1.3cqh;font-weight:700;line-height:1.2;text-align:center}
+.menus img{width:100%;aspect-ratio:1;object-fit:cover;object-position:32% 50%;border-radius:50%;border:.4cqh solid #fff;box-shadow:0 .3cqh 0 #3b1d0a33;display:block;margin:0 auto .5cqh}
+.menus li:nth-child(odd) img{transform:rotate(-5deg)}.menus li:nth-child(even) img{transform:rotate(5deg)}
+.note{font-size:1.35cqh;color:var(--soft);margin:0;flex:none}
+</style>
+  <section class="scr" id="intro">
+    <div id="friendBan" class="fban" hidden></div>
+    <div class="candy"><div class="stage" id="stage">
+      <svg class="garland" viewBox="0 0 400 50" preserveAspectRatio="none" aria-hidden="true"><path d="M-5 6Q100 46 200 14T405 8" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/></svg>
+      <img class="orn" src="img/donkka/o1.png" alt="" style="left:6%;top:1.4cqh">
+      <img class="orn" src="img/donkka/o7.png" alt="" style="left:25%;top:2.8cqh;animation-delay:-.8s">
+      <img class="orn" src="img/donkka/o4.png" alt="" style="left:45%;top:2.2cqh;animation-delay:-1.6s">
+      <img class="orn" src="img/donkka/o2.png" alt="" style="left:65%;top:1.4cqh;animation-delay:-.4s">
+      <img class="orn" src="img/donkka/o3.png" alt="" style="left:84%;top:.8cqh;animation-delay:-1.2s">
+      <span class="pill">크리스마스 에디션 · 신메뉴 5종</span>
+      <h1>나의 카츠<span>취향 찾기</span></h1>
+      <div class="bubble bd" id="introBub">안녕, 나는 동까야! 네 카츠 취향 찾아줄게</div>
+      <div class="gift" aria-hidden="true"><div><svg viewBox="0 0 40 64" aria-hidden="true"><rect x="5" y="6" width="30" height="54" rx="6" fill="#e0342a" stroke="#3b1d0a" stroke-width="3"/><rect x="8" y="2" width="24" height="7" rx="3" fill="#cfd4d8" stroke="#3b1d0a" stroke-width="3"/><rect x="5" y="24" width="30" height="16" fill="#fff" stroke="#3b1d0a" stroke-width="3"/><path d="M12 32h16" stroke="#e0342a" stroke-width="4" stroke-linecap="round"/><path d="M11 12v8" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg>끝까지 하면<b>음료 1캔</b>무료!</div></div>
+      <div class="pals">
+        <img class="mas side" src="img/donkka/gift.png" alt="" width="103" height="165">
+        <img class="mas big" id="bigMas" src="img/donkka/cheer.png" alt="동까" title="동까를 눌러 보세요" width="120" height="164">
+        <img class="mas side r" src="img/donkka/bell.png" alt="" width="128" height="163">
+      </div>
+      <p class="lead" id="lead">질문 <b>7개</b>만 답하면 신메뉴 5가지 중<br><b>나랑 딱 맞는 카츠</b>를 알려줘요</p>
+      <button class="go" id="start">동까랑 시작하기</button>
+    </div></div>
+    <ul class="menus" id="thumbs"></ul>
+    <p class="note" id="introNote">약 1분 걸려요 · 결과는 캡처해서 친구랑 비교해 보세요</p>
+  </section>
+
+<style>
+#quiz{padding-top:5.8cqh}
+.qn{font-weight:700;color:var(--soft);font-size:1.6cqh}
+.track{position:relative;height:1.3cqh;background:var(--card);border-radius:99px;margin:3.4cqh 3cqh 1.6cqh 0;flex:none}
+.track>i{display:block;height:100%;background:var(--red);border-radius:99px;transition:width .5s}
+.runner{position:absolute;top:-3.4cqh;height:3.4cqh;width:auto;transition:left .5s;transform:translateX(-50%)}
+.goal{position:absolute;right:-3.2cqh;top:-2.4cqh;width:3cqh}
+.goal svg{display:block;width:100%}
+.qhead{display:flex;align-items:center;justify-content:flex-end;gap:1.6cqh;flex:none}
+.qMas{height:12cqh;width:auto;animation:bob 2.4s ease-in-out infinite}
+#qText{font-size:3.7cqh;color:var(--crust);margin:1.4cqh 0 2cqh;flex:none}
+.opts{display:flex;flex-direction:column;gap:1.1cqh}
+.opt{display:flex;gap:1.3cqh;align-items:center;text-align:left;min-height:6.4cqh;padding:.9cqh 1.6cqh;border:.22cqh solid var(--crust);border-radius:1.8cqh;background:var(--card);font-size:1.85cqh;font-weight:500;line-height:1.3;transition:transform .12s}
+.opt:active{transform:scale(.97)}
+.opt b{flex:none;display:grid;place-items:center;width:3.3cqh;height:3.3cqh;border-radius:50%;background:var(--crust);color:var(--gold);font-size:1.6cqh}
+.opt.on{background:var(--crust);color:var(--gold);animation:jelly .4s}
+.opt.on b{background:var(--red);color:#fff}
+@keyframes jelly{30%{transform:scale(1.04,.94)}60%{transform:scale(.98,1.03)}}
+.back{margin-top:auto;align-self:flex-start;border:0;background:none;font-weight:700;color:var(--soft);min-height:5cqh;padding:0 .4cqh;font-size:1.7cqh}
+</style>
+  <section class="scr" id="quiz" aria-live="polite">
+    <div class="qn" id="qNum"></div>
+    <div class="track"><i id="prog"></i><img class="runner" id="runner" src="img/donkka/wave.png" alt=""><span class="goal" aria-hidden="true"></span></div>
+    <div class="qhead"><div class="bubble br" id="qBub"></div><img class="mas qMas" id="qMas" src="img/donkka/stand.png" alt="동까" width="106" height="163"></div>
+    <h2 id="qText"></h2>
+    <div class="opts" id="opts"></div>
+    <button class="back" id="back">← 이전 질문</button>
+  </section>
+
+<style>
+#grind{text-align:center;padding-top:7.6cqh;align-items:center}
+#grind h2{font-size:3.8cqh;color:var(--crust)}
+#grind p{margin:1cqh 0 0;color:var(--soft);font-weight:500;font-size:1.75cqh}
+#bowl{display:block;margin:3cqh auto 0;border:0;background:none;padding:0;width:100%;touch-action:manipulation}
+#bowl svg{width:100%;height:auto;display:block}
+#pestle{transform-origin:200px 40px;transition:transform .12s}
+.gauge{width:100%;height:2.2cqh;margin-top:1.4cqh;background:var(--card);border-radius:99px;overflow:hidden;border:.22cqh solid var(--crust)}
+.gauge i{display:block;height:100%;width:0;background:repeating-linear-gradient(-45deg,#c98a3a 0 8px,#a86a24 8px 16px);transition:width .2s}
+#gMsg{font-family:"Jua",sans-serif;font-size:2.6cqh;color:var(--red);min-height:4cqh;margin-top:1.4cqh}
+.skip{border:0;background:none;color:var(--soft);font-weight:700;min-height:5cqh;font-size:1.6cqh;text-decoration:underline}
+.gMas{height:11cqh;width:auto;margin-top:auto;animation:bob 2.4s ease-in-out infinite}
+</style>
+  <section class="scr" id="grind" aria-live="polite">
+    <h2>마지막! 깨를 갈아 주세요</h2>
+    <p>그릇을 톡톡 누를 때마다 고소해져요<br>다 갈면 결과가 나와요</p>
+    <button id="bowl" aria-label="깨 갈기">
+      <svg viewBox="0 0 400 260" aria-hidden="true">
+        <ellipse cx="200" cy="232" rx="150" ry="16" fill="#0002"/>
+        <path d="M40 120h320q-14 110-160 110T40 120z" fill="#f3ead8" stroke="#3b1d0a" stroke-width="6"/>
+        <ellipse cx="200" cy="120" rx="160" ry="34" fill="#fff" stroke="#3b1d0a" stroke-width="6"/>
+        <ellipse cx="200" cy="124" rx="138" ry="24" fill="#e9dcc2"/>
+        <g id="seeds"></g>
+        <g id="pestle"><rect x="186" y="-10" width="28" height="140" rx="14" fill="#b07a3c" stroke="#3b1d0a" stroke-width="6"/><rect x="186" y="-10" width="28" height="34" rx="12" fill="#8a5a28" stroke="#3b1d0a" stroke-width="6"/></g>
+      </svg>
+    </button>
+    <div class="gauge"><i id="gBar"></i></div>
+    <div id="gMsg"></div>
+    <button class="skip" id="skip">바로 결과 보기</button>
+    <img class="mas gMas" src="img/donkka/bell.png" alt="" width="128" height="163">
+  </section>
+
+<style>
+#result{padding-top:5.4cqh;padding-bottom:10.6cqh;gap:1cqh}
+.dday{position:relative;display:flex;align-items:stretch;background:#fff;border-radius:1.8cqh;box-shadow:0 .5cqh 0 var(--dred),0 0 0 .3cqh var(--red);flex:none;overflow:hidden;animation:tada 1.1s .6s ease-out both}
+@keyframes tada{0%{transform:scale(.6);opacity:0}50%{transform:scale(1.06) rotate(-2deg);opacity:1}70%{transform:scale(.98) rotate(1deg)}100%{transform:none}}
+.stub{flex:none;width:11cqh;background:var(--red);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2cqh;font-family:"Jua",sans-serif;font-size:2.4cqh;line-height:1;padding:.8cqh 0;border-right:.35cqh dashed #fff}
+.stub svg{width:3.2cqh}
+.tk{flex:1;padding:.8cqh 1.4cqh;display:flex;flex-direction:column;justify-content:center;gap:.25cqh}
+.tk strong{font-family:"Jua",sans-serif;font-weight:400;font-size:3cqh;line-height:1;color:var(--red)}
+.tk span{font-size:1.4cqh;font-weight:700;color:var(--ink)}
+.tk em{font-style:normal;font-size:1.25cqh;font-weight:700;color:var(--soft)}
+.dchip{position:absolute;right:1.2cqh;top:1cqh;background:var(--crust);color:var(--gold);font-family:"Jua",sans-serif;font-size:2cqh;line-height:1;border-radius:1cqh;padding:.5cqh .8cqh;animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.12)}}
+.shine{position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#ffffffb0 50%,transparent 60%);transform:translateX(-100%);animation:shine 3s 1.8s ease-in-out infinite;pointer-events:none}
+@keyframes shine{40%,100%{transform:translateX(100%)}}
+.dday.end{box-shadow:0 0 0 .3cqh var(--soft);animation:none}
+.dday.end .stub{background:var(--soft)}
+.rArt{position:relative}
+.plus{position:absolute;right:1.2cqh;bottom:1.2cqh;display:flex;align-items:center;gap:.6cqh;background:#fff;color:var(--red);border:.3cqh solid var(--red);border-radius:99px;padding:.5cqh 1.3cqh .5cqh .8cqh;font-family:"Jua",sans-serif;font-size:2cqh;line-height:1;transform:rotate(-4deg);box-shadow:0 .4cqh 0 #0004}
+.plus svg{width:2.4cqh}
+.rcard{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--card);border:.3cqh solid var(--crust);border-radius:2.4cqh;overflow:hidden;animation:rise .6s ease-out}
+@keyframes rise{from{transform:translateY(3cqh) scale(.96);opacity:0}}
+.rhead{background:var(--crust);color:var(--gold);text-align:center;padding:1cqh 2cqh 0;flex:1;min-height:0;display:flex;flex-direction:column}
+.rmasRow{display:flex;align-items:center;justify-content:center;gap:1.4cqh;flex:none}
+.rMas{height:8.6cqh;width:auto;animation:bob 2.4s ease-in-out infinite;cursor:pointer}
+.rhead small{font-weight:700;font-size:1.35cqh;opacity:.85;flex:none}
+.rhead h2{font-size:3cqh;margin-top:.3cqh;flex:none}
+.rArt{flex:1;min-height:8cqh;margin:1cqh 0 0;border-radius:1.6cqh 1.6cqh 0 0;overflow:hidden}
+.rArt img{width:100%;height:100%;object-fit:cover;display:block}
+.rbody{padding:1.3cqh 1.8cqh 1.4cqh;flex:none;display:flex;flex-direction:column;gap:.8cqh}
+.menuName{align-self:flex-start;background:var(--red);color:#fff;font-weight:700;padding:.4cqh 1.3cqh;border-radius:99px;font-size:1.75cqh}
+.rbody p{margin:0;font-size:1.55cqh;line-height:1.5}
+.tags{display:flex;flex-wrap:wrap;gap:.6cqh}
+.tags span{border:.2cqh solid #2b140622;border-radius:99px;padding:.15cqh 1cqh;font-size:1.3cqh;font-weight:500}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1cqh;font-size:1.3cqh;border-top:.2cqh dashed #2b140633;padding-top:1cqh}
+.pair div{background:var(--gold);border-radius:1.2cqh;padding:.7cqh 1.1cqh;line-height:1.3}
+.pair strong{display:block;font-size:1.55cqh}
+.pair.duo{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;background:#fff;border:.25cqh dashed var(--red);border-radius:1.4cqh;padding:.8cqh 1.1cqh}
+.pair.duo img{width:4.6cqh;height:4.6cqh;border-radius:50%;object-fit:cover;object-position:32% 50%}
+.pair.duo div{background:none;padding:0}
+.acts{display:flex;gap:1cqh;flex:none}
+.acts .hot{flex:1.7;background:var(--red);color:#fff;border-color:var(--dred);animation:beat 1.6s ease-in-out infinite}
+.acts button{flex:1;height:4.6cqh;border:.22cqh solid var(--crust);background:var(--card);border-radius:99px;font-size:1.5cqh;font-weight:700}
+.buybar{position:absolute;left:0;right:0;bottom:0;z-index:20;display:none;gap:1cqh;padding:1.4cqh 4cqw 1.8cqh;background:var(--gold);box-shadow:0 -.4cqh 1.4cqh #0003}
+.buybar.show{display:flex;animation:up .4s ease-out}
+@keyframes up{from{transform:translateY(100%)}}
+.buybar>*{flex:1;height:6.4cqh;border-radius:99px;border:0;font-family:"Jua",sans-serif;font-size:2.1cqh;display:grid;place-items:center;text-decoration:none;text-align:center;line-height:1.15;padding:0 1cqh}
+.buy1{background:var(--red);color:#fff;box-shadow:0 .45cqh 0 var(--dred);flex:1.35!important}
+.buy2{background:var(--card);color:var(--ink);border:.22cqh solid var(--crust)!important}
+#storyFoot{display:none;position:absolute;left:4cqw;right:4cqw;bottom:1.6cqh;z-index:20;text-align:center}
+#storyHead{display:none;position:absolute;top:1.4cqh;left:4cqw;right:4cqw;z-index:20;text-align:center}
+#storyHead .logo{margin-bottom:.6cqh}
+.shT{font-family:"Jua",sans-serif;font-size:3cqh;line-height:1.1;color:var(--crust)}
+.shS{font-size:1.35cqh;font-weight:700;color:var(--soft)}
+.app.story #storyHead{display:block}
+.app.story .top{display:none}
+.app.story #result{padding-top:11cqh!important}
+.onS{display:none}.app.story .onS{display:inline}.app.story .noS{display:none}
+.sfSub{font-size:1.4cqh;font-weight:700;color:var(--crust);margin:.2cqh 0 .9cqh}
+.ht{align-items:center;justify-content:center;gap:1.4cqh}
+.ht h2{font-size:3.2cqh;color:var(--red)}
+.htMas{height:13cqh;width:auto;animation:bob 2.4s ease-in-out infinite}
+.steps.hsteps{width:100%}
+.steps.hsteps li{font-size:1.75cqh;padding:.6cqh 0}
+.steps.hsteps li::before{width:3cqh;height:3cqh;font-size:1.5cqh}
+.ht .oBtns{margin-top:1cqh;width:100%}
+.sfTag{display:inline-block;background:#fff;color:var(--red);border:.3cqh solid var(--red);border-radius:99px;padding:.7cqh 1.8cqh;font-family:"Jua",sans-serif;font-size:2.4cqh;line-height:1.1;box-shadow:0 .45cqh 0 var(--dred)}
+.sfHash{margin-top:1cqh;font-weight:700;font-size:1.5cqh;color:var(--crust)}
+.sfTry{font-family:"Jua",sans-serif;font-size:2.3cqh;line-height:1.15;color:var(--crust)}
+.sfTry b{font-weight:400;color:var(--red)}
+.app.story #storyFoot{display:block}
+.app.story .buybar,.app.story .acts,.app.story #modeBadge{display:none!important}
+.app.story #result{padding-bottom:17.5cqh}
+#toast{position:absolute;left:50%;bottom:11cqh;transform:translateX(-50%);z-index:80;background:var(--crust);color:var(--gold);padding:1cqh 1.8cqh;border-radius:99px;font-weight:700;font-size:1.6cqh;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+</style>
+  <section class="scr" id="result">
+    <div class="dday" id="dday" aria-live="polite"></div>
+    <div class="rcard">
+      <div class="rhead">
+        <div class="rmasRow"><div class="bubble br" id="rBub"></div><img class="mas rMas" id="rMas" alt="동까" width="116" height="163"></div>
+        <small>나의 카츠 취향은</small>
+        <h2 id="rType"></h2>
+        <div class="rArt" id="rArt"></div>
+      </div>
+      <div class="rbody">
+        <span class="menuName" id="rMenu"></span>
+        <p id="rDesc"></p>
+        <div class="tags" id="rTags"></div>
+        <div class="pair" id="rPair"></div>
+      </div>
+    </div>
+    <div class="acts"><button id="storyBtn" class="hot">스토리 올리고 경품 응모</button><button id="share">친구에게 보내기</button><button id="retry">다시 하기</button></div>
+  </section>
+
+  <div class="buybar" id="buybar"></div>
+  <div id="toast" role="status"></div>
+  <div id="storyHead" aria-hidden="true">
+    <span class="logo"><img src="img/saboten-logo.png" alt="Saboten 사보텐" width="720" height="170"></span>
+    <div class="shT">사보텐 신메뉴 취향 테스트</div>
+    <div class="shS">질문 7개로 찾는 나의 카츠 · 크리스마스 에디션</div>
+  </div>
+  <div class="modal" id="howto" role="dialog" aria-modal="true" aria-labelledby="htT">
+    <div class="sheet ht">
+      <span class="logo mlogo"><img src="img/saboten-logo.png" alt="Saboten 사보텐" width="720" height="170"></span>
+      <img class="mas htMas" src="img/donkka/gift.png" alt="" width="99" height="157">
+      <h2 id="htT">스토리로 경품 응모하기</h2>
+      <ol class="steps hsteps">
+        <li><span>다음 화면이 나오면 <b>캡처</b>해 주세요</span></li>
+        <li><span>인스타그램 <b>스토리</b>에 캡처한 사진을 올려 주세요</span></li>
+        <li><span><b>링크 스티커</b>에 테스트 주소를 붙여 주세요. 친구들이 눌러서 바로 해 볼 수 있어요</span></li>
+        <li><span><b>@saboten_korea</b>를 태그하면 응모 완료!</span></li>
+      </ol>
+      <button class="ghost" id="copyLink">테스트 주소 복사하기</button>
+      <div class="oBtns">
+        <button class="go" id="toStory">캡처 화면 보기</button>
+        <button class="ghost" id="htClose">닫기</button>
+      </div>
+    </div>
+  </div>
+  <div id="storyFoot" aria-hidden="true">
+    <div class="sfTry">너는 무슨 동까야? <b>링크 눌러서 1분 테스트</b></div>
+    <div class="sfSub">테스트만 해도 음료 1캔 무료 쿠폰 + 경품 응모까지!</div>
+    <div class="sfTag">@saboten_korea 태그하고 경품 응모</div>
+    <div class="sfHash">#사보텐 #나의카츠취향 #동까 #메리카츠마스</div>
+  </div>
+
+<style>
+.modal{position:absolute;inset:0;z-index:70;display:none;align-items:stretch;padding:2cqh 3cqw;background:#000a}
+.modal.show{display:flex}
+.sheet{position:relative;flex:1;display:flex;flex-direction:column;gap:1cqh;background:var(--card);border-radius:2.6cqh;padding:2cqh 2.2cqh;text-align:center;animation:rise .35s ease-out;overflow:auto}
+.mlogo{align-self:center;flex:none;box-shadow:none;border:.15cqh solid #0001}
+.oHead{display:flex;align-items:center;gap:1.4cqh;text-align:left;flex:none}
+.oHead img{width:8cqh;height:8cqh;border-radius:50%;object-fit:cover;object-position:32% 50%;border:.35cqh solid #fff;flex:none}
+.oHead small{font-weight:700;color:var(--soft);font-size:1.4cqh}
+.oHead h2{font-size:3.2cqh;color:var(--red)}
+.steps{text-align:left;margin:0;padding:0;list-style:none;counter-reset:s;flex:none}
+.steps li{counter-increment:s;display:flex;gap:1cqh;align-items:center;padding:.35cqh 0;font-weight:500;font-size:1.5cqh;line-height:1.35}
+.steps li::before{content:counter(s);flex:none;display:grid;place-items:center;width:2.6cqh;height:2.6cqh;border-radius:50%;background:var(--crust);color:var(--gold);font-weight:700;font-size:1.35cqh}
+.coupon{position:relative;background:#fff;border:.3cqh dashed var(--red);border-radius:1.8cqh;padding:1cqh 1.4cqh;flex:none}
+.cTop{display:flex;justify-content:space-between;align-items:center;gap:1cqh}
+.cTop b{font-family:"Jua",sans-serif;font-weight:400;font-size:2.6cqh;color:var(--red)}
+.cTop span{background:var(--crust);color:var(--gold);font-weight:700;font-size:1.3cqh;border-radius:99px;padding:.3cqh 1cqh}
+#bc{display:block;width:100%;height:10cqh;margin:.6cqh auto 0}
+.until{margin:.3cqh 0 0;font-weight:700;font-size:1.45cqh;color:var(--red)}
+.cNote{margin:.2cqh 0 0;font-size:1.3cqh;color:var(--soft)}
+.notice{text-align:left;background:#fff;border-radius:1.6cqh;padding:1.1cqh 1.5cqh;font-size:1.28cqh;line-height:1.45;color:#5a3412;flex:none}
+.notice h3{font-size:1.7cqh;color:var(--ink);margin:0 0 .4cqh}
+.notice ul{margin:0;padding-left:1.8cqh}
+.notice li{margin:.15cqh 0}
+.notice b{color:var(--red)}
+.oBtns{margin-top:auto;display:flex;flex-direction:column;gap:1cqh;flex:none}
+.stamp{position:absolute;top:22%;left:50%;width:15cqh;height:15cqh;margin-left:-7.5cqh;border-radius:50%;border:.6cqh solid var(--red);color:var(--red);display:none;place-items:center;font-family:"Jua",sans-serif;font-size:2.6cqh;line-height:1.1;background:#fff8e6d9;transform:rotate(-14deg);z-index:3}
+.stamp.show{display:grid;animation:stamp .45s cubic-bezier(.3,1.6,.6,1)}
+@keyframes stamp{from{transform:rotate(-14deg) scale(2.4);opacity:0}}
+</style>
+  <div class="modal" id="order" role="dialog" aria-modal="true" aria-labelledby="oName">
+    <div class="sheet">
+      <span class="logo mlogo"><img src="img/saboten-logo.png" alt="Saboten 사보텐" width="720" height="170"></span>
+      <div class="oHead"><img id="oImg" alt=""><div><small id="oSub">동까가 추천한 오늘의 주문</small><h2 id="oName"></h2></div></div>
+      <div class="stamp" id="stampEl">동까<br>인증!</div>
+      <ol class="steps" id="oSteps"></ol>
+      <div class="coupon" id="coupon">
+        <div class="cTop"><b>음료 1캔 무료</b><span id="cTable"></span></div>
+        <svg id="bc" role="img" aria-label="음료 1캔 무료 바코드"></svg>
+        <p class="until" id="cUntil"></p>
+        <p class="cNote">신메뉴 1개당 음료 1캔 · 주문할 때 꼭 직원에게 보여 주세요</p>
+      </div>
+      <div class="notice">
+        <h3>유의 사항</h3>
+        <ul>
+          <li><b>쿠폰이 사라지지 않게 꼭 저장해 주세요.</b> 화면을 캡처해 두면 창을 닫아도 다시 쓸 수 있어요.</li>
+          <li id="nPeriod"></li>
+          <li>대상 신메뉴: 트리플 카츠, 로스&amp;치즈 카츠, 로스&amp;미니 히레 카츠, 로스&amp;통새우 카츠, 에비카츠동</li>
+          <li>대상 신메뉴 구매 시 음료 1캔 무료 제공 (신메뉴 1개당 음료 1캔)</li>
+          <li>주문할 때 꼭 직원에게 바코드를 보여 주세요.</li>
+          <li>다른 프로모션과 중복 사용할 수 없습니다.</li>
+          <li>캘리랜드에서는 사용할 수 없습니다.</li>
+        </ul>
+      </div>
+      <div class="oBtns">
+        <button class="go" id="oDone">주문했어요! 도장 받기</button>
+        <a class="go" id="oFind" href="https://crmapp.kalisco.co.kr/store" target="_blank" rel="noopener">가까운 매장 찾기</a>
+        <button class="ghost" id="oClose">닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const SHARE=document.querySelector('meta[name=game-url]')?.content||'https://claude.ai/artifact/3hZ3jSfgC2MmcCHhwuPJLy';  // 게임이 올라간 실제 주소 (head의 game-url 메타 태그에서 바꾸세요)
+const MAP='https://crmapp.kalisco.co.kr/store';
+const END=new Date(2026,11,31,23,59,59);  // 이벤트 종료: 2026년 12월 31일 23:59 (월은 0부터 세서 11 = 12월)
+const BARCODE='0000000000';  // 시안용 임시 번호: 회사 시스템에서 만든 '음료 1캔 무료' 바코드 번호로 바꿔 주세요
+const CAN='<svg viewBox="0 0 40 64" aria-hidden="true"><rect x="5" y="6" width="30" height="54" rx="6" fill="#e0342a" stroke="#3b1d0a" stroke-width="3"/><rect x="8" y="2" width="24" height="7" rx="3" fill="#cfd4d8" stroke="#3b1d0a" stroke-width="3"/><rect x="5" y="24" width="30" height="16" fill="#fff" stroke="#3b1d0a" stroke-width="3"/><path d="M12 32h16" stroke="#e0342a" stroke-width="4" stroke-linecap="round"/><path d="M11 12v8" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg>';
+const endTxt=`${END.getMonth()+1}월 ${END.getDate()}일`;
+const ended=()=>Date.now()>END.getTime();
+function dleft(){const a=new Date(),b=new Date(END);a.setHours(0,0,0,0);b.setHours(0,0,0,0);return Math.round((b-a)/864e5)}
+function hms(){let t=Math.max(0,Math.floor((END-Date.now())/1000));return [Math.floor(t/3600),Math.floor(t%3600/60),t%60].map(v=>String(v).padStart(2,'0')).join(':')}
+const hm=location.hash.match(/^#store(?:-t(\d{1,3}))?$/);
+const store=!!hm,table=hm&&hm[1]?String(+hm[1]):null;
+const fm=location.hash.match(/^#r-(triple|cheese|hire|shrimp|epi)$/);
+$('modeBadge').textContent=store?(table?table+'번 테이블':'매장 QR'):'';$('modeBadge').hidden=!store;
+
+const T={
+ triple:{menu:'트리플 카츠',type:'다 먹어봐야 직성이 풀리는 탐험가',desc:'하나만 고르라는 말이 제일 어려운 당신. 로스, 치즈, 통새우 카츠를 한 접시에서 다 맛보는 게 당신다운 선택이에요. 처음 온 매장에서도 실패 없는 메뉴예요.',tags:['#선택장애_해결','#한접시_세가지맛','#첫방문_추천'],friend:'메뉴 못 고르는 친구',good:'에비카츠동',mas:'yay'},
+ cheese:{menu:'로스/치즈 카츠',type:'늘어나는 순간을 사랑하는 행복 추구형',desc:'맛있는 건 눈으로 먼저 먹는 당신. 고소한 로스카츠 옆, 단면 가득 치즈가 들어찬 치즈카츠가 오늘의 하이라이트예요. 사진은 먹기 전에, 꼭 들어 올린 순간에 찍어 보세요.',tags:['#치즈풀샷','#스트레스_해소','#인생샷_메뉴'],friend:'사진 잘 찍어주는 친구',good:'로스/통새우 카츠',mas:'cheer'},
+ hire:{menu:'로스/미니히레 카츠',type:'균형을 아는 정통 미식가',desc:'고소한 로스와 부드러운 히레를 번갈아 먹으며 차이를 즐기는 당신. 유행보다 기본이 탄탄한 맛을 좋아하는, 카츠를 제대로 아는 사람이에요.',tags:['#로스_히레_반반','#기본에_충실','#단골의_선택'],friend:'입맛 까다로운 부모님',good:'트리플 카츠',mas:'gift'},
+ shrimp:{menu:'로스/통새우 카츠',type:'오늘은 나를 위해 플렉스형',desc:'수고한 하루에는 보상이 필요한 법. 로스카츠에 큼직한 통새우 카츠까지 올라간 푸짐한 한 접시로 연말을 든든하게 마무리하세요. 특별한 날 누군가를 데려오기에도 좋아요.',tags:['#나에게_주는_선물','#연말_외식','#푸짐함_최고'],friend:'연인 또는 가족',good:'로스/치즈 카츠',mas:'sack'},
+ epi:{menu:'에비카츠동',type:'효율 만렙 실속파',desc:'맛도 챙기고 시간도 아끼는 당신. 통새우 두 마리와 카츠, 고소한 치즈가 밥 위에 올라간 에비카츠동 한 그릇이면 끝. 우동까지 곁들여 나와요. 바쁜 점심, 혼밥에 가장 든든한 선택이에요.',tags:['#한그릇_완성','#혼밥_최강','#점심_빠르게'],friend:'점심 같이 먹는 동료',good:'로스/미니히레 카츠',mas:'eat'}
+};
+const ORDER=['triple','cheese','hire','shrimp','epi'];
+const QM=[['stand','오늘 뭐 먹지? 고민되지?'],['bell','깨 가는 소리 들리면 배고파져!'],['cheer','첫 입이 제일 설레!'],['gift','소스는 취향이 확실해야지'],['sack','조연도 중요하다구'],['snow','누구랑 같이 왔어?'],['tree','벌써 연말이네!']];
+const REACT=['오~ 그거 좋다!','완전 내 스타일!','역시 뭘 좀 아는군','군침 돈다…','헉 나도!','좋은 선택이야!'];
+const POKE=['간지러워!','카츠 먹으러 갈래?','눌러줘서 고마워!','나 배고파…','메리 카츠마스!','시작 버튼은 아래야!'];
+const Q=[
+ {q:'메뉴판 앞에 선 나는?',o:[['다 맛보고 싶어서 고민된다','triple'],['늘 먹던 걸로 고민 없이 고른다','hire'],['사진이 예쁘게 나올 메뉴를 찾는다','cheese'],['제일 빨리 나오는 걸 찾는다','epi']]},
+ {q:'자리에 앉아 깨 그릇을 받으면 나는?',o:[['향이 올라올 때까지 곱게, 오래 간다','hire'],['슥슥 몇 번 갈고 바로 먹을 준비 완료','epi'],['깨 가는 손을 영상으로 먼저 남긴다','cheese'],['소스를 이것저것 섞어 나만의 조합을 만든다','triple'],['깨는 넉넉하게, 소스도 듬뿍','shrimp']]},
+ {q:'카츠 한 입, 가장 기대되는 건?',o:[['바삭하게 부서지는 튀김옷 소리','triple'],['촉촉하게 배어나는 육즙','hire'],['단면 가득 들어찬 치즈','cheese'],['통통하게 씹히는 새우 식감','shrimp'],['소스 밴 밥과 함께 크게 한 숟갈','epi']]},
+ {q:'내 카츠에 찍어 먹는 소스는?',o:[['깨 간 돈카츠 소스, 무조건 정석','hire'],['돈카츠 소스와 참깨 소스를 섞어서 믹스','cheese'],['상큼하게 유자폰즈','shrimp'],['조각마다 소스를 바꿔 가며','triple'],['소스는 필요 없어, 이미 촉촉한 덮밥파','epi']]},
+ {q:'카츠 옆 나의 최애 조연은?',o:[['산처럼 쌓인 양배추 샐러드','triple'],['따끈한 장국 한 모금','hire'],['느끼함 잡는 할라피뇨 피클','cheese'],['곁들여 나오는 우동','epi'],['카츠 한 조각에 밥 한 숟갈','shrimp']]},
+ {q:'오늘 같이 먹는 사람은?',o:[['혼자가 편하다','epi'],['수다 떨 친구','cheese'],['연인이나 가족','shrimp'],['여럿이 나눠 먹기','triple']]},
+ {q:'이번 연말, 나의 계획은?',o:[['크리스마스는 분위기 있는 저녁! 예약은 이미 끝냈다','shrimp'],['전기장판, 귤, 넷플릭스… 집 밖은 위험해','epi'],['첫눈 오면 바로 뛰쳐나가서 인생샷부터','cheese'],['송년회 약속만 벌써 세 개… 내 위장은 하나뿐','triple'],['좋아하는 사람이랑 조용하고 따뜻하게','hire']]}
+];
+
+const GRIND=8;
+let S={step:0,ans:[],view:'intro',shown:null,friend:fm?fm[1]:null};
+let busy=false,g=0;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const buzz=ms=>{try{navigator.vibrate?.(ms)}catch(_){}};
+
+function burst(x,y,n,spread,fall){
+ const cols=['#e0342a','#2e7d32','#f6c445','#fff','#ff9b7a'];
+ for(let i=0;i<n;i++){const p=document.createElement('i');p.className='pop';
+  const a=Math.random()*Math.PI*2,d=spread*(.4+Math.random()*.6);
+  p.style.cssText=`left:${x}px;top:${y}px;background:${pick(cols)};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d+(fall||0)}px;--r:${Math.random()*720}deg;--t:${.7+Math.random()*.7}s;border-radius:${Math.random()<.5?'50%':'2px'}`;
+  document.body.appendChild(p);setTimeout(()=>p.remove(),1500)}
+}
+function confetti(){const r=$('app').getBoundingClientRect();for(let i=0;i<6;i++)setTimeout(()=>burst(r.left+r.width*(.1+Math.random()*.8),r.top+60+Math.random()*80,22,160,320),i*120)}
+
+function draw(){
+ if(S.view!=='result')$('app').classList.remove('story');
+ for(const v of['intro','quiz','grind','result'])$(v).classList.toggle('on',S.view===v);
+ $('buybar').classList.toggle('show',S.view==='result');
+ if(S.view==='intro')drawI();
+ if(S.view==='quiz')drawQ();
+ if(S.view==='grind')drawG();
+ if(S.view==='result')drawR(S.shown||top()[0]);
+ window.claude?.hot?.snapshot?.(()=>S);
+}
+function drawI(){
+ const f=S.friend&&T[S.friend],b=$('friendBan');b.hidden=!f;
+ if(f)b.innerHTML=`<img src="img/${S.friend}.jpg" alt=""><div>친구의 카츠 취향은<b>${f.type}</b>나는 어떤 카츠일까? 궁합도 확인해 봐!</div>`;
+}
+function drawQ(){
+ const q=Q[S.step],pct=S.step/Q.length*100;
+ const rest=Q.length-S.step;$('qNum').textContent=ended()?`Q${S.step+1} / ${Q.length}`:`Q${S.step+1} / ${Q.length} · ${rest>1?`음료 무료 쿠폰까지 ${rest}문제!`:'마지막 문제! 쿠폰이 코앞이야'}`;
+ $('prog').style.width=pct+'%';$('runner').style.left=pct+'%';
+ $('qText').textContent=q.q;
+ $('qMas').src=`img/donkka/${QM[S.step][0]}.png`;
+ $('qBub').textContent=QM[S.step][1];
+ $('opts').innerHTML=q.o.map((o,i)=>`<button class="opt${S.ans[S.step]===i?' on':''}" data-i="${i}"><b>${'ABCDE'[i]}</b><span>${o[0]}</span></button>`).join('');
+ $('back').style.visibility=S.step?'visible':'hidden';
+}
+function drawG(){
+ g=0;$('gBar').style.width='0';$('gMsg').textContent='';$('pestle').style.transform='';
+ $('seeds').innerHTML=Array.from({length:46},()=>{const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random()),x=200+Math.cos(a)*r*118,y=124+Math.sin(a)*r*18;return `<ellipse cx="${x}" cy="${y}" rx="5" ry="3" fill="#f2e2b8" stroke="#c9ad7a" stroke-width="1" transform="rotate(${Math.random()*180} ${x} ${y})"/>`}).join('');
+}
+function score(){const s=Object.fromEntries(ORDER.map(k=>[k,0]));S.ans.forEach((a,i)=>{if(a!=null)s[Q[i].o[a][1]]++});return s}
+function top(){const s=score();return ORDER.slice().sort((a,b)=>s[b]-s[a]||ORDER.indexOf(a)-ORDER.indexOf(b))}
+
+function drawDday(){
+ const el=$('dday');
+ if(ended()){el.className='dday end';el.innerHTML=`<div class="stub">${CAN}종료</div><div class="tk"><strong>이벤트 종료</strong><span>음료 1캔 무료 이벤트가 끝났어요</span><em>다음 이벤트에서 또 만나요!</em></div>`;return}
+ const d=dleft();el.className='dday';
+ el.innerHTML=`<div class="stub">${CAN}FREE</div><div class="tk"><span><span class="noS">내 쿠폰 도착!</span><span class="onS">테스트하면 누구나</span></span><strong>음료 1캔 무료</strong><span>${endTxt}까지 · 사보텐 신메뉴 주문 시</span><em class="noS">${d>0?(d<=3?'마감 임박! ':'')+`안 쓰면 ${endTxt}에 사라져요`:'오늘 자정이 지나면 사라져요 · 남은 시간 <b id="hms">'+hms()+'</b>'}</em></div><span class="dchip">${d>0?'D-'+d:'D-DAY'}</span><i class="shine"></i>`;
+}
+setInterval(()=>{if(S.view!=='result'||ended())return;const h=document.getElementById('hms');if(h)h.textContent=hms();else if(dleft()<=0)drawDday()},1000);
+
+function drawR(k){
+ const t=T[k],mine=top()[0];
+ drawDday();
+ $('rType').textContent=t.type;
+ $('rMas').src=`img/donkka/${t.mas}.png`;
+ $('rBub').textContent=S.shown?'이 유형도 매력 있지?':'찾았다! 이게 바로 너야!';
+ $('rArt').innerHTML=`<img src="img/${k}.jpg" alt="${t.menu} 사진">`+(ended()?'':`<span class="plus">${CAN}+ 음료 1캔 무료</span>`);
+ $('rMenu').textContent=t.menu;$('rDesc').textContent=t.desc;
+ $('rTags').innerHTML=t.tags.map(x=>`<span>${x}</span>`).join('');
+ const f=S.friend&&T[S.friend],p=$('rPair');
+ if(f&&!S.shown){p.className='pair duo';p.innerHTML=`<img src="img/${mine}.jpg" alt=""><div>나<strong>${T[mine].menu}</strong></div><img src="img/${S.friend}.jpg" alt=""><div>친구<strong>${f.menu}</strong></div>`}
+ else{p.className='pair';p.innerHTML=`<div>찰떡궁합<strong>${t.good}</strong></div><div>함께 오면 좋은 사람<strong>${t.friend}</strong></div>`}
+ $('buybar').innerHTML=ended()?`<a class="buy1" href="${MAP}" target="_blank" rel="noopener">가까운 매장 찾기</a>`:store?`<button class="buy1" id="buyNow">주문하고 음료 1캔 무료</button>`:`<button class="buy1" id="buyNow">내 음료 무료 쿠폰 열기</button><a class="buy2" href="${MAP}" target="_blank" rel="noopener">가까운 매장 찾기</a>`;
+}
+function toast(m){const e=$('toast');e.style.bottom=$('app').classList.contains('story')?'auto':'';e.style.top=$('app').classList.contains('story')?'7cqh':'';e.textContent=m;e.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.opacity=0,2000)}
+
+document.querySelector('.goal').innerHTML=CAN;
+{const st=$('stage');for(let i=0;i<20;i++){const f=document.createElement('i');const z=4+Math.random()*7;f.className='flake';f.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${6+Math.random()*7}s;animation-delay:${-Math.random()*12}s;opacity:${.6+Math.random()*.4}`;st.prepend(f)}}
+if(!ended())$('introNote').textContent=`${endTxt}까지 결과 쿠폰으로 신메뉴 주문 시 음료 1캔 무료`;
+$('thumbs').innerHTML=ORDER.map(k=>`<li><img src="img/${k}.jpg" alt="">${T[k].menu}</li>`).join('');
+
+function poke(img,bub,lines){img.classList.remove('boing');void img.offsetWidth;img.classList.add('boing');const r=img.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/3,12,70);buzz(15);if(bub)bub.textContent=pick(lines)}
+for(const id of['bigMas','rMas'])$(id).addEventListener('animationend',e=>e.target.classList.remove('boing'));
+$('bigMas').addEventListener('click',()=>poke($('bigMas'),$('introBub'),POKE));
+$('rMas').addEventListener('click',()=>poke($('rMas'),$('rBub'),['나도 한 입만!','이 결과 마음에 들어?','캡처해서 자랑하자!','오늘 카츠 먹는 날!']));
+
+$('start').addEventListener('click',e=>{burst(e.clientX,e.clientY,24,120);buzz(20);S={step:0,ans:[],view:'quiz',shown:null,friend:S.friend};setTimeout(draw,250)});
+$('opts').addEventListener('click',e=>{
+ const b=e.target.closest('.opt');if(!b||busy)return;busy=true;
+ S.ans[S.step]=+b.dataset.i;
+ document.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ const r=b.getBoundingClientRect();burst(e.clientX||r.left+r.width/2,e.clientY||r.top+r.height/2,16,90);buzz(12);
+ $('qBub').textContent=pick(REACT);
+ const np=(S.step+1)/Q.length*100;$('prog').style.width=np+'%';$('runner').style.left=np+'%';
+ setTimeout(()=>{busy=false;if(S.step<Q.length-1){S.step++}else{S.view='grind'}draw()},650);
+});
+$('back').addEventListener('click',()=>{if(S.step>0&&!busy){S.step--;draw()}});
+
+function reveal(){S.view='result';S.shown=null;draw();setTimeout(confetti,150);buzz([30,40,30])}
+$('bowl').addEventListener('click',()=>{
+ if(g>=GRIND)return;g++;
+ $('pestle').style.transform=`rotate(${g%2?18:-18}deg)`;
+ $('gBar').style.width=(g/GRIND*100)+'%';
+ const seeds=$('seeds').children,c=Math.round(seeds.length*g/GRIND);
+ for(let i=0;i<c;i++){seeds[i].setAttribute('fill','#b98a4c');seeds[i].setAttribute('rx','3')}
+ const r=$('bowl').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.45,8,60);buzz(10);
+ $('gMsg').textContent=g<GRIND/2?'슥슥… 조금만 더!':g<GRIND?'고소한 향이 올라온다!':'다 갈았다! 결과 공개!';
+ if(g>=GRIND)setTimeout(reveal,700);
+});
+$('skip').addEventListener('click',reveal);
+
+$('retry').addEventListener('click',()=>{S={step:0,ans:[],view:'intro',shown:null,friend:S.friend};draw()});
+$('storyBtn').addEventListener('click',e=>{e.stopPropagation();S.shown=null;draw();$('howto').classList.add('show');$('toStory').focus()});
+$('htClose').addEventListener('click',e=>{e.stopPropagation();$('howto').classList.remove('show')});
+$('copyLink').addEventListener('click',async e=>{e.stopPropagation();try{await navigator.clipboard.writeText(SHARE);toast('주소 복사 완료! 링크 스티커에 붙여 넣으세요')}catch(_){toast('주소: '+SHARE.replace('https://',''))}});
+$('toStory').addEventListener('click',e=>{
+ e.stopPropagation();$('howto').classList.remove('show');$('app').classList.add('story');
+ $('rBub').textContent='나는 이 유형이래!';buzz(15);
+ toast('지금 화면을 캡처하세요! 화면을 누르면 돌아가요');
+});
+$('app').addEventListener('click',()=>{if($('app').classList.contains('story')){$('app').classList.remove('story');$('rBub').textContent='찾았다! 이게 바로 너야!'}});
+$('share').addEventListener('click',async()=>{
+ const k=top()[0],t=T[k];
+ const txt=`나의 카츠 취향은 "${t.type}"\n추천 메뉴: ${t.menu}\n너는 어떤 카츠야? 우리 궁합도 확인해 봐!\n@saboten_korea #사보텐 #나의카츠취향 #동까\n${SHARE}#r-${k}`;
+ try{await navigator.clipboard.writeText(txt);toast('링크 복사 완료! 친구에게 보내 보세요')}catch(_){toast('복사가 안 되면 화면을 캡처해 주세요')}
+});
+
+function drawCoupon(){
+ $('cUntil').textContent=`사용 기한: ${END.getFullYear()}년 ${endTxt}까지`;
+ $('nPeriod').textContent=`이벤트 기간: ${END.getFullYear()}년 ${endTxt}까지 (기간이 지나면 사용할 수 없어요)`;
+ $('cTable').textContent=table?table+'번 테이블':store?'매장 이용':'매장 방문 시';
+ try{JsBarcode('#bc',BARCODE,{format:'CODE128',width:2,height:70,margin:6,fontSize:16})}catch(_){$('bc').outerHTML=`<p id="bc" style="font:700 2.4cqh monospace;letter-spacing:3px;margin:1cqh 0">${BARCODE}</p>`}
+}
+function openOrder(){
+ const k=S.shown||top()[0],t=T[k];
+ $('oName').textContent=t.menu;$('oImg').src=`img/${k}.jpg`;
+ $('oSub').textContent=store?'동까가 추천한 오늘의 주문':'매장에서 쓰는 음료 1캔 무료 쿠폰';
+ $('oSteps').innerHTML=(store?[`<b>${t.menu}</b> 등 신메뉴를 주문해 주세요`,'주문할 때 꼭 직원에게 아래 바코드를 보여 주세요','주문했으면 아래 버튼으로 동까 인증 도장 받기!']:['쿠폰이 사라지지 않게 이 화면을 캡처해 두세요',`가까운 매장에서 <b>${t.menu}</b> 등 신메뉴를 주문해 주세요`,'주문할 때 꼭 직원에게 아래 바코드를 보여 주세요']).map(x=>`<li><span>${x}</span></li>`).join('');
+ $('oDone').style.display=store?'grid':'none';$('oFind').style.display=store?'none':'grid';
+ $('stampEl').classList.remove('show');$('oDone').disabled=false;$('oDone').textContent='주문했어요! 도장 받기';
+ drawCoupon();
+ $('order').classList.add('show');$('oClose').focus();
+}
+$('buybar').addEventListener('click',e=>{if(e.target.id==='buyNow')openOrder()});
+$('oClose').addEventListener('click',()=>$('order').classList.remove('show'));
+$('order').addEventListener('click',e=>{if(e.target.id==='order')$('order').classList.remove('show')});
+$('howto').addEventListener('click',e=>{e.stopPropagation();if(e.target.id==='howto')$('howto').classList.remove('show')});
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('order').classList.remove('show');$('howto').classList.remove('show')}});
+$('oDone').addEventListener('click',()=>{$('stampEl').classList.add('show');buzz([20,30,60]);confetti();$('oDone').disabled=true;$('oDone').textContent='도장 쾅! 맛있게 드세요'});
+
+function start(d){if(d&&d.view){S=d;if(fm)S.friend=fm[1]}if(S.view==='grind')S.view='result';draw()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
