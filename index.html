@@ -2,7 +2,11 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2a1508">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>나의 카츠 취향 찾기</title>
 <meta name="claude:search" content="일곱 개 질문에 답하면 다섯 가지 카츠 신메뉴 중 내 취향에 맞는 메뉴를 알려주는 성향 테스트 게임입니다. 9:16 세로 화면 한 장에 모두 담기고, 지팡이 사탕 테두리와 눈 내리는 크리스마스 첫 화면, 산타 옷을 입은 돼지 캐릭터, 깨 갈기 미니게임, 기간 한정 음료 무료 쿠폰 바코드가 있습니다. 심리테스트, 메뉴 추천 퀴즈와 비슷합니다.">
 <meta name="game-url" content="https://sowon23sowon23-coder.github.io/saboten-katsu-game/">
@@ -12,14 +16,14 @@
 :root{color-scheme:light;--gold:#f6c445;--ink:#2b1406;--crust:#3b1d0a;--card:#fff8e6;--red:#e0342a;--dred:#7d150c;--soft:#7a4a1e;--green:#2e7d32}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:#2a1508;color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;display:grid;place-items:center;overflow:hidden;word-break:keep-all}
+body{margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box;background:#2a1508;color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;display:grid;place-items:center;overflow:hidden;word-break:keep-all}
 h1,h2,h3{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
 button,a,img,svg{-webkit-tap-highlight-color:transparent}
 .app{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #bowl,#bowl:focus,#bowl:focus-visible{outline:none}
 button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.app{position:relative;width:min(100vw,calc(100dvh * 9 / 16));aspect-ratio:9/16;max-height:100dvh;background:var(--gold);overflow:hidden;container-type:size;font-size:2cqh;line-height:1.45}
+.app{position:relative;width:min(100vw,calc(100dvh * 9 / 16));aspect-ratio:9/16;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));background:var(--gold);overflow:hidden;container-type:size;font-size:2cqh;line-height:1.45}
 .scr{position:absolute;inset:0;display:none;flex-direction:column;padding:4.5cqh 4cqw 2.4cqh}
 .scr.on{display:flex}
 .top{position:absolute;top:1.2cqh;left:4cqw;right:4cqw;display:flex;justify-content:space-between;align-items:center;font-size:1.45cqh;color:var(--soft);font-weight:700;z-index:5}
@@ -475,7 +479,8 @@ for(const id of['bigMas','rMas'])$(id).addEventListener('animationend',e=>e.targ
 $('bigMas').addEventListener('click',()=>poke($('bigMas'),$('introBub'),POKE));
 $('rMas').addEventListener('click',()=>poke($('rMas'),$('rBub'),['나도 한 입만!','이 결과 마음에 들어?','캡처해서 자랑하자!','오늘 카츠 먹는 날!']));
 
-$('start').addEventListener('click',e=>{burst(e.clientX,e.clientY,24,120);buzz(20);S={step:0,ans:[],view:'quiz',shown:null,friend:S.friend};setTimeout(draw,250)});
+function goFull(){try{const d=document,el=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement)return;const r=el.requestFullscreen?el.requestFullscreen({navigationUI:'hide'}):el.webkitRequestFullscreen?.();r?.catch?.(()=>{})}catch(_){}}
+$('start').addEventListener('click',e=>{goFull();burst(e.clientX,e.clientY,24,120);buzz(20);S={step:0,ans:[],view:'quiz',shown:null,friend:S.friend};setTimeout(draw,250)});
 $('opts').addEventListener('click',e=>{
  const b=e.target.closest('.opt');if(!b||busy)return;busy=true;
  S.ans[S.step]=+b.dataset.i;
