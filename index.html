@@ -211,7 +211,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 .pair:empty{display:none}
 .rhead h2{font-size:3.4cqh!important}
 .menuName{background:var(--red);color:#fff;font-weight:700;padding:.4cqh 1.3cqh;border-radius:99px;font-size:1.75cqh}
-.rbody p{margin:0;font-size:1.75cqh;line-height:1.45;font-weight:500}
+.rbody p{margin:0;font-size:1.5cqh;line-height:1.5;color:#4a2a10}
+.rbody .lead2{font-size:1.8cqh;font-weight:700;color:var(--ink);line-height:1.35}
 .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:.6cqh}
 .tags .good{background:var(--gold);border-color:transparent;font-weight:700}
 .tags span{border:.2cqh solid #2b140622;border-radius:99px;padding:.15cqh 1cqh;font-size:1.3cqh;font-weight:500}
@@ -268,6 +269,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
       </div>
       <div class="rbody">
         <span class="menuName" id="rMenu"></span>
+        <p class="lead2" id="rShort"></p>
         <p id="rDesc"></p>
         <div class="tags" id="rTags"></div>
         <div class="pair" id="rPair"></div>
@@ -470,7 +472,7 @@ function drawR(k){
  $('rMas').src=`img/donkka/${t.mas}.png`;
  $('rBub').textContent=S.shown?'이 유형도 매력 있지?':'찾았다! 이게 바로 너야!';
  $('rArt').innerHTML=`<img src="img/${k}.jpg" alt="${t.menu} 사진">`;
- $('rMenu').textContent=t.menu;$('rDesc').textContent=t.short;
+ $('rMenu').textContent=t.menu;$('rShort').textContent=t.short;$('rDesc').textContent=t.desc;
  $('rTags').innerHTML=t.tags.map(x=>`<span>${x}</span>`).join('')+`<span class="good">찰떡궁합 ${t.good}</span>`;
  const f=S.friend&&T[S.friend],p=$('rPair');
  if(f&&!S.shown){p.className='pair duo';p.innerHTML=`<img src="img/${mine}.jpg" alt=""><div>나<strong>${T[mine].menu}</strong></div><img src="img/${S.friend}.jpg" alt=""><div>친구<strong>${f.menu}</strong></div>`}
