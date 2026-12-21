@@ -200,10 +200,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 .rhead small{font-weight:700;font-size:1.35cqh;opacity:.85;flex:none}
 .rhead h2{font-size:3cqh;margin-top:.3cqh;flex:none}
 .rArt{flex:1;min-height:8cqh;margin:1cqh 0 0;border-radius:1.6cqh 1.6cqh 0 0;overflow:hidden}
-.rArt img{width:100%;height:100%;object-fit:cover;display:block}
-.rbody{padding:1.3cqh 1.8cqh 1.4cqh;flex:none;display:flex;flex-direction:column;gap:.8cqh}
-.menuName{align-self:flex-start;background:var(--red);color:#fff;font-weight:700;padding:.4cqh 1.3cqh;border-radius:99px;font-size:1.75cqh}
-.rbody p{margin:0;font-size:1.55cqh;line-height:1.5}
+.rArt{background:#f4ebd9}
+.rArt img{width:100%;height:100%;object-fit:contain;display:block}
+.rbody{padding:1.4cqh 2cqh 1.6cqh;flex:none;display:flex;flex-direction:column;align-items:center;gap:.8cqh;text-align:center}
+.pair:empty{display:none}
+#rBub{display:none}.app.story #rBub{display:block}
+.rhead h2{font-size:3.4cqh!important}
+.menuName{background:var(--red);color:#fff;font-weight:700;padding:.4cqh 1.3cqh;border-radius:99px;font-size:1.75cqh}
+.rbody p{margin:0;font-size:1.75cqh;line-height:1.45;font-weight:500}
 .tags{display:flex;flex-wrap:wrap;gap:.6cqh}
 .tags span{border:.2cqh solid #2b140622;border-radius:99px;padding:.15cqh 1cqh;font-size:1.3cqh;font-weight:500}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1cqh;font-size:1.3cqh;border-top:.2cqh dashed #2b140633;padding-top:1cqh}
@@ -212,9 +216,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 .pair.duo{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;background:#fff;border:.25cqh dashed var(--red);border-radius:1.4cqh;padding:.8cqh 1.1cqh}
 .pair.duo img{width:4.6cqh;height:4.6cqh;border-radius:50%;object-fit:cover;object-position:32% 50%}
 .pair.duo div{background:none;padding:0}
-.acts{display:flex;gap:1cqh;flex:none}
-.acts .hot{flex:1.7;background:var(--red);color:#fff;border-color:var(--dred);animation:beat 1.6s ease-in-out infinite}
-.acts button{flex:1;height:4.6cqh;border:.22cqh solid var(--crust);background:var(--card);border-radius:99px;font-size:1.5cqh;font-weight:700}
+.acts{display:flex;justify-content:center;align-items:center;gap:2.2cqw;flex:none}
+.acts .hot{color:var(--red);background:#fff;border:.22cqh solid var(--red)!important;border-radius:99px;padding:0 1.6cqh;text-decoration:none}
+.acts button{flex:none;height:4.4cqh;border:0;background:none;padding:0 .4cqh;font-size:1.5cqh;font-weight:700;color:var(--soft);text-decoration:underline;text-underline-offset:.4cqh}
 .buybar{position:absolute;left:0;right:0;bottom:0;z-index:20;display:none;gap:1cqh;padding:1.4cqh 4cqw 1.8cqh;background:var(--gold);box-shadow:0 -.4cqh 1.4cqh #0003}
 .buybar.show{display:flex;animation:up .4s ease-out}
 @keyframes up{from{transform:translateY(100%)}}
@@ -259,7 +263,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
       <div class="rbody">
         <span class="menuName" id="rMenu"></span>
         <p id="rDesc"></p>
-        <div class="tags" id="rTags"></div>
         <div class="pair" id="rPair"></div>
       </div>
     </div>
@@ -379,11 +382,11 @@ const fm=location.hash.match(/^#r-(triple|cheese|hire|shrimp|epi)$/);
 $('modeBadge').textContent=store?(table?table+'번 테이블':'매장 QR'):'';$('modeBadge').hidden=!store;
 
 const T={
- triple:{menu:'트리플 카츠',type:'다 먹어봐야 직성이 풀리는 탐험가',desc:'하나만 고르라는 말이 제일 어려운 당신. 로스, 치즈, 통새우 카츠를 한 접시에서 다 맛보는 게 당신다운 선택이에요. 처음 온 매장에서도 실패 없는 메뉴예요.',tags:['#선택장애_해결','#한접시_세가지맛','#첫방문_추천'],friend:'메뉴 못 고르는 친구',good:'에비카츠동',mas:'yay'},
- cheese:{menu:'로스/치즈 카츠',type:'늘어나는 순간을 사랑하는 행복 추구형',desc:'맛있는 건 눈으로 먼저 먹는 당신. 고소한 로스카츠 옆, 단면 가득 치즈가 들어찬 치즈카츠가 오늘의 하이라이트예요. 사진은 먹기 전에, 꼭 들어 올린 순간에 찍어 보세요.',tags:['#치즈풀샷','#스트레스_해소','#인생샷_메뉴'],friend:'사진 잘 찍어주는 친구',good:'로스/통새우 카츠',mas:'cheer'},
- hire:{menu:'로스/미니히레 카츠',type:'균형을 아는 정통 미식가',desc:'고소한 로스와 부드러운 히레를 번갈아 먹으며 차이를 즐기는 당신. 유행보다 기본이 탄탄한 맛을 좋아하는, 카츠를 제대로 아는 사람이에요.',tags:['#로스_히레_반반','#기본에_충실','#단골의_선택'],friend:'입맛 까다로운 부모님',good:'트리플 카츠',mas:'gift'},
- shrimp:{menu:'로스/통새우 카츠',type:'오늘은 나를 위해 플렉스형',desc:'수고한 하루에는 보상이 필요한 법. 로스카츠에 큼직한 통새우 카츠까지 올라간 푸짐한 한 접시로 연말을 든든하게 마무리하세요. 특별한 날 누군가를 데려오기에도 좋아요.',tags:['#나에게_주는_선물','#연말_외식','#푸짐함_최고'],friend:'연인 또는 가족',good:'로스/치즈 카츠',mas:'sack'},
- epi:{menu:'에비카츠동',type:'효율 만렙 실속파',desc:'맛도 챙기고 시간도 아끼는 당신. 통새우 두 마리와 카츠, 고소한 치즈가 밥 위에 올라간 에비카츠동 한 그릇이면 끝. 우동까지 곁들여 나와요. 바쁜 점심, 혼밥에 가장 든든한 선택이에요.',tags:['#한그릇_완성','#혼밥_최강','#점심_빠르게'],friend:'점심 같이 먹는 동료',good:'로스/미니히레 카츠',mas:'eat'}
+ triple:{menu:'트리플 카츠',type:'다 먹어봐야 직성이 풀리는 탐험가',short:'고민될 땐 한 접시에 다! 로스, 치즈, 통새우를 한 번에.',desc:'하나만 고르라는 말이 제일 어려운 당신. 로스, 치즈, 통새우 카츠를 한 접시에서 다 맛보는 게 당신다운 선택이에요. 처음 온 매장에서도 실패 없는 메뉴예요.',tags:['#선택장애_해결','#한접시_세가지맛','#첫방문_추천'],friend:'메뉴 못 고르는 친구',good:'에비카츠동',mas:'yay'},
+ cheese:{menu:'로스/치즈 카츠',type:'늘어나는 순간을 사랑하는 행복 추구형',short:'고소한 로스에 치즈 가득 카츠까지, 오늘의 행복 한 접시.',desc:'맛있는 건 눈으로 먼저 먹는 당신. 고소한 로스카츠 옆, 단면 가득 치즈가 들어찬 치즈카츠가 오늘의 하이라이트예요. 사진은 먹기 전에, 꼭 들어 올린 순간에 찍어 보세요.',tags:['#치즈풀샷','#스트레스_해소','#인생샷_메뉴'],friend:'사진 잘 찍어주는 친구',good:'로스/통새우 카츠',mas:'cheer'},
+ hire:{menu:'로스/미니히레 카츠',type:'균형을 아는 정통 미식가',short:'고소한 로스와 부드러운 히레, 기본에 충실한 정석 조합.',desc:'고소한 로스와 부드러운 히레를 번갈아 먹으며 차이를 즐기는 당신. 유행보다 기본이 탄탄한 맛을 좋아하는, 카츠를 제대로 아는 사람이에요.',tags:['#로스_히레_반반','#기본에_충실','#단골의_선택'],friend:'입맛 까다로운 부모님',good:'트리플 카츠',mas:'gift'},
+ shrimp:{menu:'로스/통새우 카츠',type:'오늘은 나를 위해 플렉스형',short:'수고한 나에게, 로스에 큼직한 통새우까지 올린 한 접시.',desc:'수고한 하루에는 보상이 필요한 법. 로스카츠에 큼직한 통새우 카츠까지 올라간 푸짐한 한 접시로 연말을 든든하게 마무리하세요. 특별한 날 누군가를 데려오기에도 좋아요.',tags:['#나에게_주는_선물','#연말_외식','#푸짐함_최고'],friend:'연인 또는 가족',good:'로스/치즈 카츠',mas:'sack'},
+ epi:{menu:'에비카츠동',type:'효율 만렙 실속파',short:'통새우 두 마리에 치즈까지, 한 그릇으로 든든하게.',desc:'맛도 챙기고 시간도 아끼는 당신. 통새우 두 마리와 카츠, 고소한 치즈가 밥 위에 올라간 에비카츠동 한 그릇이면 끝. 우동까지 곁들여 나와요. 바쁜 점심, 혼밥에 가장 든든한 선택이에요.',tags:['#한그릇_완성','#혼밥_최강','#점심_빠르게'],friend:'점심 같이 먹는 동료',good:'로스/미니히레 카츠',mas:'eat'}
 };
 const ORDER=['triple','cheese','hire','shrimp','epi'];
 const QM=[['stand','오늘 뭐 먹지? 고민되지?'],['bell','깨 가는 소리 들리면 배고파져!'],['cheer','첫 입이 제일 설레!'],['gift','소스는 취향이 확실해야지'],['sack','조연도 중요하다구'],['snow','누구랑 같이 왔어?'],['tree','벌써 연말이네!']];
@@ -459,13 +462,12 @@ function drawR(k){
  $('rType').textContent=t.type;
  $('rMas').src=`img/donkka/${t.mas}.png`;
  $('rBub').textContent=S.shown?'이 유형도 매력 있지?':'찾았다! 이게 바로 너야!';
- $('rArt').innerHTML=`<img src="img/${k}.jpg" alt="${t.menu} 사진">`+(ended()?'':`<span class="plus">${CAN}+ 음료 1캔 무료</span>`);
- $('rMenu').textContent=t.menu;$('rDesc').textContent=t.desc;
- $('rTags').innerHTML=t.tags.map(x=>`<span>${x}</span>`).join('');
+ $('rArt').innerHTML=`<img src="img/${k}.jpg" alt="${t.menu} 사진">`;
+ $('rMenu').textContent=t.menu;$('rDesc').textContent=t.short;
  const f=S.friend&&T[S.friend],p=$('rPair');
  if(f&&!S.shown){p.className='pair duo';p.innerHTML=`<img src="img/${mine}.jpg" alt=""><div>나<strong>${T[mine].menu}</strong></div><img src="img/${S.friend}.jpg" alt=""><div>친구<strong>${f.menu}</strong></div>`}
- else{p.className='pair';p.innerHTML=`<div>찰떡궁합<strong>${t.good}</strong></div><div>함께 오면 좋은 사람<strong>${t.friend}</strong></div>`}
- $('buybar').innerHTML=ended()?`<a class="buy1" href="${MAP}" target="_blank" rel="noopener">가까운 매장 찾기</a>`:store?`<button class="buy1" id="buyNow">주문하고 음료 1캔 무료</button>`:`<button class="buy1" id="buyNow">내 음료 무료 쿠폰 열기</button><a class="buy2" href="${MAP}" target="_blank" rel="noopener">가까운 매장 찾기</a>`;
+ else{p.className='pair';p.innerHTML=''}
+ $('buybar').innerHTML=ended()?`<a class="buy1" href="${MAP}" target="_blank" rel="noopener">가까운 매장 찾기</a>`:store?`<button class="buy1" id="buyNow">주문하고 음료 1캔 무료</button>`:`<button class="buy1" id="buyNow">내 음료 무료 쿠폰 열기</button>`;
 }
 function toast(m){const e=$('toast');e.style.bottom=$('app').classList.contains('story')?'auto':'';e.style.top=$('app').classList.contains('story')?'7cqh':'';e.textContent=m;e.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.opacity=0,2000)}
 
