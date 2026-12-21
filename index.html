@@ -23,7 +23,7 @@ button,a,img,svg{-webkit-tap-highlight-color:transparent}
 .app{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #bowl,#bowl:focus,#bowl:focus-visible{outline:none}
 button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.app{position:relative;width:min(100vw,calc(100dvh * 9 / 16));aspect-ratio:9/16;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));background:var(--gold);overflow:hidden;container-type:size;font-size:2cqh;line-height:1.45}
+.app{position:relative;--avh:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));width:min(100vw,calc(var(--avh) * .68));height:min(var(--avh),calc(100vw * 16 / 9));background:var(--gold);overflow:hidden;container-type:size;font-size:2cqh;line-height:1.45}
 .scr{position:absolute;inset:0;display:none;flex-direction:column;padding:4.5cqh 4cqw 2.4cqh}
 .scr.on{display:flex}
 .top{position:absolute;top:1.2cqh;left:4cqw;right:4cqw;display:flex;justify-content:space-between;align-items:center;font-size:1.45cqh;color:var(--soft);font-weight:700;z-index:5}
