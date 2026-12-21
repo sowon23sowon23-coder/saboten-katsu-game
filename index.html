@@ -187,7 +187,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 @keyframes beat{50%{transform:scale(1.12)}}
 .shine{position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#ffffffb0 50%,transparent 60%);transform:translateX(-100%);animation:shine 3s 1.8s ease-in-out infinite;pointer-events:none}
 @keyframes shine{40%,100%{transform:translateX(100%)}}
-.dday.end{box-shadow:0 0 0 .3cqh var(--soft);animation:none}
+.dday{cursor:pointer}.dday:active{transform:scale(.98)}
+.dday.end{cursor:default;box-shadow:0 0 0 .3cqh var(--soft);animation:none}
 .dday.end .stub{background:var(--soft)}
 .rArt{position:relative}
 .plus{position:absolute;right:1.2cqh;bottom:1.2cqh;display:flex;align-items:center;gap:.6cqh;background:#fff;color:var(--red);border:.3cqh solid var(--red);border-radius:99px;padding:.5cqh 1.3cqh .5cqh .8cqh;font-family:"Jua",sans-serif;font-size:2cqh;line-height:1;transform:rotate(-4deg);box-shadow:0 .4cqh 0 #0004}
@@ -258,7 +259,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 #toast{position:absolute;left:50%;bottom:11cqh;transform:translateX(-50%);z-index:80;background:var(--crust);color:var(--gold);padding:1cqh 1.8cqh;border-radius:99px;font-weight:700;font-size:1.6cqh;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 </style>
   <section class="scr" id="result">
-    <div class="dday" id="dday" aria-live="polite"></div>
+    <div class="dday" id="dday" role="button" tabindex="0" aria-label="음료 1캔 무료 쿠폰 열기"></div>
     <div class="rcard">
       <div class="rhead" id="rhead">
         <img class="rorn l" src="img/donkka/o1.png" alt=""><img class="rorn r" src="img/donkka/o3.png" alt="">
@@ -551,6 +552,9 @@ function openOrder(){
  $('order').classList.add('show');$('oClose').focus();
 }
 $('buybar').addEventListener('click',e=>{if(e.target.id==='buyNow')openOrder()});
+function ddayOpen(e){if($('app').classList.contains('story')||ended())return;e.stopPropagation();buzz(12);openOrder()}
+$('dday').addEventListener('click',ddayOpen);
+$('dday').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ddayOpen(e)}});
 $('oClose').addEventListener('click',()=>$('order').classList.remove('show'));
 $('order').addEventListener('click',e=>{if(e.target.id==='order')$('order').classList.remove('show')});
 $('howto').addEventListener('click',e=>{e.stopPropagation();if(e.target.id==='howto')$('howto').classList.remove('show')});
