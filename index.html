@@ -478,7 +478,7 @@ function drawR(k){
  const f=S.friend&&T[S.friend],p=$('rPair');
  if(f&&!S.shown){p.className='pair duo';p.innerHTML=`<img src="img/${mine}.jpg" alt=""><div>나<strong>${T[mine].menu}</strong></div><img src="img/${S.friend}.jpg" alt=""><div>친구<strong>${f.menu}</strong></div>`}
  else{p.className='pair';p.innerHTML=''}
- $('buybar').innerHTML=ended()?`<a class="buy1" href="${MAP}" target="_blank" rel="noopener">가까운 매장 찾기</a>`:store?`<button class="buy1" id="buyNow">주문하고 음료 1캔 무료</button>`:`<button class="buy1" id="buyNow">내 음료 무료 쿠폰 열기</button>`;
+ $('buybar').innerHTML=ended()?`<a class="buy1" href="${MAP}" target="_blank" rel="noopener">가까운 매장 찾기</a>`:store?`<button class="buy1" id="buyNow">쿠폰 보여주고 주문하기</button>`:`<button class="buy1" id="buyNow">쿠폰 받고 매장 가기</button>`;
 }
 function toast(m){const e=$('toast');e.style.bottom=$('app').classList.contains('story')?'auto':'';e.style.top=$('app').classList.contains('story')?'7cqh':'';e.textContent=m;e.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.opacity=0,2000)}
 
