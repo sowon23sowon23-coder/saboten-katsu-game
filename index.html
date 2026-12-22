@@ -403,12 +403,12 @@ const REACT=['오~ 그거 좋다!','완전 내 스타일!','역시 뭘 좀 아�
 const POKE=['간지러워!','카츠 먹으러 갈래?','눌러줘서 고마워!','나 배고파…','메리 카츠마스!','시작 버튼은 아래야!'];
 const Q=[
  {q:'메뉴판 앞에 선 나는?',o:[['다 맛보고 싶어서 고민된다','triple'],['늘 먹던 걸로 고민 없이 고른다','hire'],['사진이 예쁘게 나올 메뉴를 찾는다','cheese'],['제일 빨리 나오는 걸 찾는다','epi']]},
- {q:'자리에 앉아 깨 그릇을 받으면 나는?',o:[['향이 올라올 때까지 곱게, 오래 간다','hire'],['슥슥 몇 번 갈고 바로 먹을 준비 완료','epi'],['깨 가는 손을 영상으로 먼저 남긴다','cheese'],['소스를 이것저것 섞어 나만의 조합을 만든다','triple'],['깨는 넉넉하게, 소스도 듬뿍','shrimp']]},
- {q:'카츠 한 입, 가장 기대되는 건?',o:[['바삭하게 부서지는 튀김옷 소리','triple'],['촉촉하게 배어나는 육즙','hire'],['단면 가득 들어찬 치즈','cheese'],['통통하게 씹히는 새우 식감','shrimp'],['소스 밴 밥과 함께 크게 한 숟갈','epi']]},
- {q:'내 카츠에 찍어 먹는 소스는?',o:[['깨 간 돈카츠 소스, 무조건 정석','hire'],['돈카츠 소스와 참깨 소스를 섞어서 믹스','cheese'],['상큼하게 유자폰즈','shrimp'],['조각마다 소스를 바꿔 가며','triple'],['소스는 필요 없어, 이미 촉촉한 덮밥파','epi']]},
- {q:'카츠 옆 나의 최애 조연은?',o:[['산처럼 쌓인 양배추 샐러드','triple'],['따끈한 장국 한 모금','hire'],['느끼함 잡는 할라피뇨 피클','cheese'],['곁들여 나오는 우동','epi'],['카츠 한 조각에 밥 한 숟갈','shrimp']]},
+ {q:'자리에 앉아 깨 그릇을 받으면 나는?',o:[['향이 올라올 때까지 곱게, 오래 간다','hire'],['깨 가는 손을 영상으로 먼저 남긴다','cheese'],['소스를 이것저것 섞어 나만의 조합을 만든다','triple'],['깨는 넉넉하게, 소스도 듬뿍','shrimp']]},
+ {q:'카츠 한 입, 가장 기대되는 건?',o:[['바삭하게 부서지는 튀김옷 소리','triple'],['촉촉하게 배어나는 육즙','hire'],['단면 가득 들어찬 치즈','cheese'],['통통하게 씹히는 새우 식감','shrimp']]},
+ {q:'내 카츠에 찍어 먹는 소스는?',o:[['깨 간 돈카츠 소스, 무조건 정석','hire'],['돈카츠 소스와 참깨 소스를 섞어서 믹스','cheese'],['조각마다 소스를 바꿔 가며','triple'],['소스는 필요 없어, 이미 촉촉한 덮밥파','epi']]},
+ {q:'카츠 옆 나의 최애 조연은?',o:[['따끈한 장국 한 모금','hire'],['느끼함 잡는 할라피뇨 피클','cheese'],['곁들여 나오는 우동','epi'],['카츠 한 조각에 밥 한 숟갈','shrimp']]},
  {q:'오늘 같이 먹는 사람은?',o:[['혼자가 편하다','epi'],['수다 떨 친구','cheese'],['연인이나 가족','shrimp'],['여럿이 나눠 먹기','triple']]},
- {q:'이번 연말, 나의 계획은?',o:[['크리스마스는 분위기 있는 저녁! 예약은 이미 끝냈다','shrimp'],['전기장판, 귤, 넷플릭스… 집 밖은 위험해','epi'],['첫눈 오면 바로 뛰쳐나가서 인생샷부터','cheese'],['송년회 약속만 벌써 세 개… 내 위장은 하나뿐','triple'],['좋아하는 사람이랑 조용하고 따뜻하게','hire']]}
+ {q:'이번 연말, 나의 계획은?',o:[['크리스마스는 분위기 있는 저녁! 예약은 이미 끝냈다','shrimp'],['전기장판, 귤, 넷플릭스… 집 밖은 위험해','epi'],['송년회 약속만 벌써 세 개… 내 위장은 하나뿐','triple'],['좋아하는 사람이랑 조용하고 따뜻하게','hire']]}
 ];
 
 const GRIND=8;
@@ -455,7 +455,7 @@ function drawG(){
  $('seeds').innerHTML=Array.from({length:46},()=>{const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random()),x=200+Math.cos(a)*r*118,y=124+Math.sin(a)*r*18;return `<ellipse cx="${x}" cy="${y}" rx="5" ry="3" fill="#f2e2b8" stroke="#c9ad7a" stroke-width="1" transform="rotate(${Math.random()*180} ${x} ${y})"/>`}).join('');
 }
 function score(){const s=Object.fromEntries(ORDER.map(k=>[k,0]));S.ans.forEach((a,i)=>{if(a!=null)s[Q[i].o[a][1]]++});return s}
-function top(){const s=score();return ORDER.slice().sort((a,b)=>s[b]-s[a]||ORDER.indexOf(a)-ORDER.indexOf(b))}
+function top(){const s=score(),last={};S.ans.forEach((a,i)=>{if(a!=null)last[Q[i].o[a][1]]=i});return ORDER.slice().sort((a,b)=>s[b]-s[a]||(last[b]??-1)-(last[a]??-1)||ORDER.indexOf(a)-ORDER.indexOf(b))}
 
 function drawDday(){
  const el=$('dday');
