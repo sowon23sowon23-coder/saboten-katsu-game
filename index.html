@@ -147,20 +147,21 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 #grind{text-align:center;padding-top:calc(7.6*var(--u));align-items:center}
 #grind h2{font-size:calc(3.8*var(--u));color:var(--crust)}
 #grind p{margin:calc(1*var(--u)) 0 0;color:var(--soft);font-weight:500;font-size:calc(1.75*var(--u))}
-#bowl{display:block;margin:calc(3*var(--u)) auto 0;border:0;background:none;padding:0;width:100%;touch-action:manipulation}
+#bowl{display:block;margin:0 auto;border:0;background:none;padding:0;width:100%;touch-action:manipulation}
 #bowl svg{width:100%;height:auto;display:block}
 #pestle{transform-origin:200px 40px;transition:transform .12s}
 .gauge{width:100%;height:calc(2.2*var(--u));margin-top:calc(1.4*var(--u));background:var(--card);border-radius:99px;overflow:hidden;border:calc(.22*var(--u)) solid var(--crust)}
 .gauge i{display:block;height:100%;width:0;background:repeating-linear-gradient(-45deg,#c98a3a 0 8px,#a86a24 8px 16px);transition:width .2s}
 #gMsg{font-family:"Jua",sans-serif;font-size:calc(2.6*var(--u));color:var(--red);min-height:calc(4*var(--u));margin-top:calc(1.4*var(--u))}
-.skip{border:0;background:none;color:var(--soft);font-weight:700;min-height:calc(5*var(--u));font-size:calc(1.6*var(--u));text-decoration:underline}
-.gMas{height:calc(11*var(--u));width:auto;margin-top:auto;animation:bob 2.4s ease-in-out infinite}
+.skip{margin-bottom:calc(1*var(--u));border:0;background:none;color:var(--soft);font-weight:700;min-height:calc(5*var(--u));font-size:calc(1.6*var(--u));text-decoration:underline}
+.gMas{height:calc(11*var(--u));width:auto;margin-top:auto;margin-bottom:calc(-7*var(--u));align-self:flex-end;margin-right:2cqw;position:relative;z-index:1;animation:bob 2.4s ease-in-out infinite}
 </style>
   <section class="scr" id="grind" aria-live="polite">
     <h2>마지막! 깨를 갈아 주세요</h2>
     <p>그릇을 톡톡 누를 때마다 고소해져요<br>다 갈면 결과가 나와요</p>
+    <img class="mas gMas" src="img/donkka/bell.png" alt="" width="128" height="163">
     <button id="bowl" aria-label="깨 갈기">
-      <svg viewBox="0 0 400 260" aria-hidden="true">
+      <svg viewBox="0 -24 400 284" aria-hidden="true">
         <ellipse cx="200" cy="232" rx="150" ry="16" fill="#0002"/>
         <path d="M40 120h320q-14 110-160 110T40 120z" fill="#f3ead8" stroke="#3b1d0a" stroke-width="6"/>
         <ellipse cx="200" cy="120" rx="160" ry="34" fill="#fff" stroke="#3b1d0a" stroke-width="6"/>
@@ -172,7 +173,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
     <div class="gauge"><i id="gBar"></i></div>
     <div id="gMsg"></div>
     <button class="skip" id="skip">바로 결과 보기</button>
-    <img class="mas gMas" src="img/donkka/bell.png" alt="" width="128" height="163">
   </section>
 
 <style>
