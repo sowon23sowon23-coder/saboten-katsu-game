@@ -58,6 +58,27 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 .pals::before{background:#fffaf0!important}
 .rhead{background:linear-gradient(#7d150c,#3b1d0a)!important}
 #intro h1 span{text-shadow:.3cqh .3cqh 0 #fff,-.3cqh .3cqh 0 #fff,.3cqh -.3cqh 0 #fff,-.3cqh -.3cqh 0 #fff,0 .7cqh 0 #e0342a!important}
+
+/* 메뉴 미리보기 카드 */
+.menus li{cursor:pointer}
+.mc{gap:calc(1*var(--u));padding-top:calc(1.6*var(--u))}
+.mcX{position:absolute;top:calc(1*var(--u));right:calc(1.2*var(--u));z-index:3;width:calc(4.4*var(--u));height:calc(4.4*var(--u));border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:calc(2*var(--u));box-shadow:0 2px 6px #0002}
+.mcPhoto{position:relative;flex:1;min-height:calc(18*var(--u));border-radius:calc(2*var(--u));overflow:hidden;background:#f4ebd9}
+.mcPhoto img{width:100%;height:100%;object-fit:contain;display:block}
+.mcFree{position:absolute;left:calc(1*var(--u));bottom:calc(1*var(--u));background:var(--red);color:#fff;font-weight:700;font-size:calc(1.35*var(--u));border-radius:99px;padding:calc(.4*var(--u)) calc(1.1*var(--u))}
+.mcNav{display:flex;align-items:center;justify-content:center;gap:calc(1.4*var(--u));flex:none}
+.mcNav button{width:calc(4.4*var(--u));height:calc(4.4*var(--u));border-radius:50%;border:.2cqh solid var(--crust);background:#fff;font-size:calc(2.4*var(--u));line-height:1;color:var(--ink)}
+.mcDots{display:flex;gap:calc(.7*var(--u))}
+.mcDots i{width:calc(.9*var(--u));height:calc(.9*var(--u));border-radius:50%;background:#3b1d0a33}
+.mcDots i.on{background:var(--red);width:calc(2.2*var(--u));border-radius:99px}
+.mc h2{font-size:calc(3.4*var(--u));color:var(--red);flex:none}
+.mcComp{margin:0;font-weight:700;font-size:calc(1.6*var(--u));color:var(--soft);flex:none}
+.mcShort{margin:0;font-size:calc(1.75*var(--u));font-weight:700;color:var(--ink);flex:none}
+.mcTalk{display:flex;align-items:center;justify-content:center;gap:calc(1.2*var(--u));flex:none}
+.mcTalk img{height:calc(8*var(--u));width:auto;order:2}
+.mcTalk .bubble{order:1}
+.mcHint{background:#fff;border:.25cqh dashed var(--red);border-radius:calc(1.4*var(--u));padding:calc(.8*var(--u)) calc(1.2*var(--u));font-size:calc(1.5*var(--u));font-weight:500;flex:none}
+.mcHint b{color:var(--red);font-size:calc(1.8*var(--u))}
 </style>
 </head>
 <body>
@@ -363,6 +384,19 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 .stamp.show{display:grid;animation:stamp .45s cubic-bezier(.3,1.6,.6,1)}
 @keyframes stamp{from{transform:rotate(-14deg) scale(2.4);opacity:0}}
 </style>
+  <div class="modal" id="menuCard" role="dialog" aria-modal="true" aria-labelledby="mcName">
+    <div class="sheet mc">
+      <button class="mcX" id="mcClose" aria-label="닫기">✕</button>
+      <div class="mcPhoto"><img id="mcImg" alt=""><span class="mcFree">이 메뉴 주문 시 음료 1캔 무료</span></div>
+      <div class="mcNav"><button id="mcPrev" aria-label="이전 메뉴">‹</button><div class="mcDots" id="mcDots"></div><button id="mcNext" aria-label="다음 메뉴">›</button></div>
+      <h2 id="mcName"></h2>
+      <p class="mcComp" id="mcComp"></p>
+      <p class="mcShort" id="mcShort"></p>
+      <div class="mcTalk"><img class="mas" id="mcMas" alt="동까"><div class="bubble br" id="mcLine"></div></div>
+      <div class="mcHint">이 메뉴가 나오는 사람은 <b>???형</b></div>
+      <div class="oBtns"><button class="go" id="mcGo">나랑 맞는지 테스트하기</button></div>
+    </div>
+  </div>
   <div class="modal" id="order" role="dialog" aria-modal="true" aria-labelledby="oName">
     <div class="sheet">
       <span class="logo mlogo"><img src="img/saboten-logo.png" alt="Saboten 사보텐" width="720" height="170"></span>
@@ -421,6 +455,12 @@ const T={
  epi:{menu:'에비카츠동',type:'효율 만렙 실속파',short:'통새우 두 마리에 치즈까지, 한 그릇으로 든든하게.',desc:'맛도 시간도 놓치지 않는 당신. 숟가락 하나로 끝나고 우동까지 곁들여 나와서, 바쁜 점심이나 혼밥에 딱이에요.',tags:['#실패없는_한끼','#오늘도_완그릇','#워라밸_점심'],friend:'점심 같이 먹는 동료',good:'로스/미니히레 카츠',mas:'wave'}
 };
 const ORDER=['triple','cheese','hire','shrimp','epi'];
+const MENU={
+ triple:{comp:'로스 + 치즈 + 통새우 카츠',line:'고민될 땐 이거 하나면 끝!'},
+ cheese:{comp:'로스 카츠 + 치즈 카츠',line:'치즈 단면 보면 깜짝 놀랄걸?'},
+ hire:{comp:'로스 카츠 + 미니히레 카츠',line:'부드러운 히레, 한 번 먹으면 단골!'},
+ shrimp:{comp:'로스 카츠 + 통새우 카츠',line:'통새우가 이만큼 크다구!'},
+ epi:{comp:'통새우 두 마리 + 카츠 + 치즈, 우동 곁들임',line:'새우가 두 마리나 들어 있다구!'}};
 const QM=[['stand','깨 가는 소리 들리면 배고파져!'],['wave','소스는 취향이 확실해야지'],['joy','조연도 중요하다구'],['bow','누구랑 같이 왔어?'],['cheer','올해 다짐은 뭐야?']];
 const REACT=['오~ 그거 좋다!','완전 내 스타일!','역시 뭘 좀 아는군','군침 돈다…','헉 나도!','좋은 선택이야!'];
 const LINES={
@@ -570,6 +610,21 @@ function drawCoupon(){
  $('cTable').textContent=table?table+'번 테이블':store?'매장 이용':'매장 방문 시';
  try{JsBarcode('#bc',BARCODE,{format:'CODE128',width:2,height:70,margin:6,fontSize:16})}catch(_){$('bc').outerHTML=`<p id="bc" style="font:700 calc(2.4*var(--u)) monospace;letter-spacing:3px;margin:calc(1*var(--u)) 0">${BARCODE}</p>`}
 }
+let mcIdx=0;
+function drawMC(){const k=ORDER[mcIdx],t=T[k],m=MENU[k];
+ $('mcImg').src=`img/${k}.jpg`;$('mcImg').alt=t.menu+' 사진';$('mcName').textContent=t.menu;$('mcComp').textContent=m.comp;$('mcShort').textContent=t.short;
+ $('mcMas').src=`img/hanbok/${t.mas}.png`;$('mcLine').textContent=m.line;
+ $('mcDots').innerHTML=ORDER.map((_,i)=>`<i class="${i===mcIdx?'on':''}"></i>`).join('')}
+function openMC(i){mcIdx=i;drawMC();$('menuCard').classList.add('show');$('mcGo').focus()}
+function closeMC(){$('menuCard').classList.remove('show')}
+$('thumbs').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;openMC([...li.parentNode.children].indexOf(li))});
+$('mcPrev').addEventListener('click',()=>{mcIdx=(mcIdx+4)%5;drawMC()});
+$('mcNext').addEventListener('click',()=>{mcIdx=(mcIdx+1)%5;drawMC()});
+$('mcClose').addEventListener('click',closeMC);
+$('menuCard').addEventListener('click',e=>{if(e.target.id==='menuCard')closeMC()});
+$('mcGo').addEventListener('click',e=>{closeMC();$('start').click()});
+$('mcMas').addEventListener('click',()=>{const im=$('mcMas');im.classList.remove('boing');void im.offsetWidth;im.classList.add('boing')});
+{let x0=null;const ph=document.querySelector('.mcPhoto');ph.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});ph.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){mcIdx=(mcIdx+(dx<0?1:4))%5;drawMC()}x0=null})}
 function openOrder(){
  const k=S.shown||top()[0],t=T[k];
  $('oName').textContent=t.menu;$('oImg').src=`img/${k}.jpg`;
@@ -587,7 +642,7 @@ $('dday').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.prev
 $('oClose').addEventListener('click',()=>$('order').classList.remove('show'));
 $('order').addEventListener('click',e=>{if(e.target.id==='order')$('order').classList.remove('show')});
 $('howto').addEventListener('click',e=>{e.stopPropagation();if(e.target.id==='howto')$('howto').classList.remove('show')});
-addEventListener('keydown',e=>{if(e.key==='Escape'){$('order').classList.remove('show');$('howto').classList.remove('show')}});
+addEventListener('keydown',e=>{if($('menuCard').classList.contains('show')){if(e.key==='ArrowRight')$('mcNext').click();if(e.key==='ArrowLeft')$('mcPrev').click()}if(e.key==='Escape'){closeMC();$('order').classList.remove('show');$('howto').classList.remove('show')}});
 $('oDone').addEventListener('click',()=>{$('stampEl').classList.add('show');buzz([20,30,60]);confetti();$('oDone').disabled=true;$('oDone').textContent='도장 쾅! 맛있게 드세요'});
 
 function start(d){if(d&&d.view){S=d;if(fm)S.friend=fm[1]}if(S.view==='grind')S.view='result';draw()}
