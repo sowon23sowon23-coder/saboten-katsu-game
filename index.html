@@ -84,7 +84,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 .bd::after{content:"";position:absolute;left:50%;bottom:calc(-1*var(--u));width:calc(1.5*var(--u));height:calc(1.5*var(--u));background:#fff;border:calc(.22*var(--u)) solid var(--crust);border-top:0;border-left:0;transform:translateX(-50%) rotate(45deg)}
 .pals{position:relative;flex:1;min-height:0;width:100%;display:flex;justify-content:center;align-items:flex-end;gap:1cqw;margin-top:calc(1.2*var(--u))}
 .pals::before{content:"";position:absolute;left:6%;right:6%;bottom:calc(-.6*var(--u));height:calc(3.4*var(--u));border-radius:50%;background:#fff;box-shadow:0 calc(.2*var(--u)) 0 #e6c98a}
-.pals img{position:relative;width:auto;max-width:44%}
+.pals img{position:relative;width:auto;max-width:56%;object-fit:contain;object-position:50% 100%}
+.pals .side{max-width:34%;margin:0 -5%}
+.pals .big{z-index:1}
 .big{height:96%;animation:bob 2.2s ease-in-out infinite;cursor:pointer}
 .side{height:58%;animation:bob 2.8s ease-in-out infinite}
 .side.r{animation-delay:-1.4s}
