@@ -88,7 +88,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 .pals .side{max-width:34%;margin:0 -5%}
 .pals .big{z-index:1}
 .big{height:96%;animation:bob 2.2s ease-in-out infinite;cursor:pointer}
-.side{height:58%;animation:bob 2.8s ease-in-out infinite}
+.side{height:58%;cursor:pointer;animation:bob 2.8s ease-in-out infinite}
 .side.r{animation-delay:-1.4s}
 .gift{position:absolute;left:2cqw;top:43%;width:calc(11.5*var(--u));height:calc(11.5*var(--u));border-radius:50%;background:var(--red);color:#fff;border:calc(.35*var(--u)) solid #fff;box-shadow:0 0 0 calc(.25*var(--u)) var(--crust),0 calc(.5*var(--u)) 0 #0003;display:grid;place-items:center;text-align:center;font-family:"Jua",sans-serif;font-size:calc(1.55*var(--u));line-height:1.1;transform:rotate(-12deg);z-index:2;animation:wob 2s ease-in-out infinite}
 .gift b{display:block;font-weight:400;font-size:calc(2.3*var(--u));color:var(--gold)}
@@ -139,7 +139,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 .goal{position:absolute;right:calc(-3.2*var(--u));top:calc(-2.4*var(--u));width:calc(3*var(--u))}
 .goal svg{display:block;width:100%}
 .qhead{display:flex;align-items:center;justify-content:flex-end;gap:calc(1.6*var(--u));flex:none}
-.qMas{height:calc(12*var(--u));width:auto;animation:bob 2.4s ease-in-out infinite}
+.qMas{cursor:pointer;height:calc(12*var(--u));width:auto;animation:bob 2.4s ease-in-out infinite}
 #qText{font-size:calc(3.7*var(--u));color:var(--crust);margin:calc(1.4*var(--u)) 0 calc(2*var(--u));flex:none}
 .opts{display:flex;flex-direction:column;gap:calc(1.1*var(--u))}
 .opt{display:flex;gap:calc(1.3*var(--u));align-items:center;text-align:left;min-height:calc(6.4*var(--u));padding:calc(.9*var(--u)) calc(1.6*var(--u));border:calc(.22*var(--u)) solid var(--crust);border-radius:calc(1.8*var(--u));background:var(--card);font-size:calc(1.85*var(--u));font-weight:500;line-height:1.3;transition:transform .12s}
@@ -172,12 +172,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 .gauge i{display:block;height:100%;width:0;background:repeating-linear-gradient(-45deg,#c98a3a 0 8px,#a86a24 8px 16px);transition:width .2s}
 #gMsg{font-family:"Jua",sans-serif;font-size:calc(2.6*var(--u));color:var(--red);min-height:calc(4*var(--u));margin-top:calc(1.4*var(--u))}
 .skip{margin-bottom:calc(1*var(--u));border:0;background:none;color:var(--soft);font-weight:700;min-height:calc(5*var(--u));font-size:calc(1.6*var(--u));text-decoration:underline}
-.gMas{height:calc(11*var(--u));width:auto;margin-top:calc(-3*var(--u));margin-bottom:calc(-7*var(--u));align-self:flex-end;margin-right:2cqw;position:relative;z-index:1;animation:bob 2.4s ease-in-out infinite}
+.gRow{display:flex;align-items:center;gap:calc(1.2*var(--u));align-self:flex-end;margin-top:calc(-3*var(--u));margin-bottom:calc(-7*var(--u));margin-right:2cqw;position:relative;z-index:1}
+.gBub[hidden],#gBub[hidden],#htBub[hidden]{display:none}
+.gMas{height:calc(11*var(--u));width:auto;cursor:pointer;animation:bob 2.4s ease-in-out infinite}
 </style>
   <section class="scr" id="grind" aria-live="polite">
     <h2>마지막! 깨를 갈아 주세요</h2>
     <p>그릇을 톡톡 누를 때마다 고소해져요<br>다 갈면 결과가 나와요</p>
-    <img class="mas gMas" src="img/hanbok/joy.png" alt="" width="128" height="163">
+    <div class="gRow"><div class="bubble br" id="gBub" hidden></div><img class="mas gMas" id="gMas" src="img/hanbok/joy.png" alt="동까"></div>
     <button id="bowl" aria-label="깨 갈기">
       <svg viewBox="0 -24 400 284" aria-hidden="true">
         <ellipse cx="200" cy="232" rx="150" ry="16" fill="#0002"/>
@@ -264,7 +266,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 .sfSub{font-size:calc(1.4*var(--u));font-weight:700;color:var(--crust);margin:calc(.2*var(--u)) 0 calc(.9*var(--u))}
 .ht{align-items:center;justify-content:center;gap:calc(1.4*var(--u))}
 .ht h2{font-size:calc(3.2*var(--u));color:var(--red)}
-.htMas{height:calc(13*var(--u));width:auto;animation:bob 2.4s ease-in-out infinite}
+.htMas{height:calc(13*var(--u));width:auto;cursor:pointer;animation:bob 2.4s ease-in-out infinite}
 .steps.hsteps{width:100%}
 .steps.hsteps li{font-size:calc(1.75*var(--u));padding:calc(.6*var(--u)) 0}
 .steps.hsteps li::before{width:calc(3*var(--u));height:calc(3*var(--u));font-size:calc(1.5*var(--u))}
@@ -309,7 +311,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
   <div class="modal" id="howto" role="dialog" aria-modal="true" aria-labelledby="htT">
     <div class="sheet ht">
       <span class="logo mlogo"><img src="img/saboten-logo.png" alt="Saboten 사보텐" width="720" height="170"></span>
-      <img class="mas htMas" src="img/hanbok/bow.png" alt="">
+      <div class="bubble bd" id="htBub" hidden></div>
+      <img class="mas htMas" id="htMas" src="img/hanbok/bow.png" alt="동까">
       <h2 id="htT">스토리로 경품 응모하기</h2>
       <ol class="steps hsteps">
         <li><span>다음 화면이 나오면 <b>캡처</b>해 주세요</span></li>
@@ -420,7 +423,14 @@ const T={
 const ORDER=['triple','cheese','hire','shrimp','epi'];
 const QM=[['stand','깨 가는 소리 들리면 배고파져!'],['wave','소스는 취향이 확실해야지'],['joy','조연도 중요하다구'],['bow','누구랑 같이 왔어?'],['cheer','올해 다짐은 뭐야?']];
 const REACT=['오~ 그거 좋다!','완전 내 스타일!','역시 뭘 좀 아는군','군침 돈다…','헉 나도!','좋은 선택이야!'];
-const POKE=['간지러워!','카츠 먹으러 갈래?','눌러줘서 고마워!','나 배고파…','메리 카츠마스!','시작 버튼은 아래야!'];
+const LINES={
+ intro:['새해 복 많이 받아! 카츠도 많이 받아!','간지러워~ 세배는 시작 버튼 누르고!','올해도 바삭하게 살자!','떡국보다 카츠가 좋아… 쉿!','세뱃돈 대신 음료 쿠폰 줄게!','사보텐 신메뉴가 다섯 개나 나왔대!','새해 첫 깨 갈기, 같이 할래?','튀김옷 바삭 소리 들리지? 사보텐이야!'],
+ quiz:['정답은 없어, 배고픈 쪽으로!','꼬르륵… 내 배꼽시계 소리야','너무 오래 고민하면 카츠 식어!','다 고르면 선물 있어~','사보텐 단골이면 바로 알 텐데?','양배추 한 젓가락 하고 생각해 봐','장국 한 모금 마시고 천천히~','소스는 깨 갈고 부어야 제맛!'],
+ grind:['슥슥! 더 세게! 아니 살살!','고소한 냄새… 벌써 행복해','손목 스냅이 중요해!','사보텐은 깨부터 직접 가는 거 알지?','곱게 갈수록 소스가 고소해져!','이 소리 들으면 사보텐 온 기분!'],
+ result:['이 결과, 캡처 각이다!','나도 한 입만…!','쿠폰 챙겼지? 안 쓰면 사라져!','소문내 줘! 스토리에 콕!','새해 첫 카츠는 사보텐에서!','가까운 사보텐, 지금 바로 가자!','신메뉴 다섯 개 다 먹어 보는 게 올해 목표!'],
+ howto:['캡처할 땐 활짝 웃기!','태그 잊지 마! @saboten_korea','당첨되면 나한테도 한 입…','친구들도 사보텐 데려오자!']};
+const lastLine={};
+function nextLine(k){const a=LINES[k];let x;do{x=a[Math.floor(Math.random()*a.length)]}while(a.length>1&&x===lastLine[k]);lastLine[k]=x;return x}
 const Q=[
  {q:'자리에 앉아 깨 그릇을 받으면 나는?',o:[['향이 올라올 때까지 곱게, 오래 간다','hire'],['깨 가는 손을 영상으로 먼저 남긴다','cheese'],['갈면서 메뉴판을 한 번 더 훑어본다, 다음엔 뭐 먹지?','triple'],['오늘은 대접받는 날! 깨 갈기는 일행에게 맡긴다','shrimp']]},
  {q:'내 카츠에 찍어 먹는 소스는?',o:[['깨 간 돈카츠 소스, 무조건 정석','hire'],['돈카츠 소스와 참깨 소스를 섞어서 믹스','cheese'],['조각마다 소스를 바꿔 가며','triple'],['소스는 필요 없어, 이미 촉촉한 덮밥파','epi']]},
@@ -469,7 +479,7 @@ function drawQ(){
  $('back').style.visibility=S.step?'visible':'hidden';
 }
 function drawG(){
- g=0;$('gBar').style.width='0';$('gMsg').textContent='';$('pestle').style.transform='';
+ g=0;$('gBub').hidden=true;$('gBar').style.width='0';$('gMsg').textContent='';$('pestle').style.transform='';
  $('seeds').innerHTML=Array.from({length:46},()=>{const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random()),x=200+Math.cos(a)*r*118,y=124+Math.sin(a)*r*18;return `<ellipse cx="${x}" cy="${y}" rx="5" ry="3" fill="#f2e2b8" stroke="#c9ad7a" stroke-width="1" transform="rotate(${Math.random()*180} ${x} ${y})"/>`}).join('');
 }
 function score(){const s=Object.fromEntries(ORDER.map(k=>[k,0]));S.ans.forEach((a,i)=>{if(a!=null)s[Q[i].o[a][1]]++});return s}
@@ -505,10 +515,13 @@ if(!ended())$('introNote').textContent=`${endTxt}까지 결과 쿠폰으로 신�
 {const rh=$('rhead');for(let i=0;i<16;i++){const f=document.createElement('i');const z=3+Math.random()*5;f.className='rflake';f.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${5+Math.random()*6}s;animation-delay:${-Math.random()*10}s`;rh.prepend(f)}}
 $('thumbs').innerHTML=ORDER.map(k=>`<li><img src="img/${k}.jpg" alt="">${T[k].menu}</li>`).join('');
 
-function poke(img,bub,lines){img.classList.remove('boing');void img.offsetWidth;img.classList.add('boing');const r=img.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/3,12,70);buzz(15);if(bub)bub.textContent=pick(lines)}
-for(const id of['bigMas','rMas'])$(id).addEventListener('animationend',e=>e.target.classList.remove('boing'));
-$('bigMas').addEventListener('click',()=>poke($('bigMas'),$('introBub'),POKE));
-$('rMas').addEventListener('click',()=>poke($('rMas'),$('rBub'),['나도 한 입만!','이 결과 마음에 들어?','캡처해서 자랑하자!','오늘 카츠 먹는 날!']));
+function poke(img,bub,k){img.classList.remove('boing');void img.offsetWidth;img.classList.add('boing');const r=img.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/3,12,70);buzz(15);if(bub){bub.hidden=false;bub.textContent=nextLine(k)}}
+document.addEventListener('animationend',e=>{if(e.target.classList&&e.target.classList.contains('boing'))e.target.classList.remove('boing')});
+document.querySelectorAll('.pals img').forEach(im=>im.addEventListener('click',()=>poke(im,$('introBub'),'intro')));
+$('qMas').addEventListener('click',()=>poke($('qMas'),$('qBub'),'quiz'));
+$('gMas').addEventListener('click',e=>{e.stopPropagation();poke($('gMas'),$('gBub'),'grind')});
+$('rMas').addEventListener('click',e=>{if($('app').classList.contains('story'))return;e.stopPropagation();poke($('rMas'),$('rBub'),'result')});
+$('htMas').addEventListener('click',e=>{e.stopPropagation();poke($('htMas'),$('htBub'),'howto')});
 
 function goFull(){try{const d=document,el=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement)return;const r=el.requestFullscreen?el.requestFullscreen({navigationUI:'hide'}):el.webkitRequestFullscreen?.();r?.catch?.(()=>{})}catch(_){}}
 $('start').addEventListener('click',e=>{goFull();burst(e.clientX,e.clientY,24,120);buzz(20);S={step:0,ans:[],view:'quiz',shown:null,friend:S.friend};setTimeout(draw,250)});
@@ -537,7 +550,7 @@ $('bowl').addEventListener('click',()=>{
 $('skip').addEventListener('click',reveal);
 
 $('retry').addEventListener('click',()=>{S={step:0,ans:[],view:'intro',shown:null,friend:S.friend};draw()});
-$('storyBtn').addEventListener('click',e=>{e.stopPropagation();S.shown=null;draw();$('howto').classList.add('show');$('toStory').focus()});
+$('storyBtn').addEventListener('click',e=>{e.stopPropagation();S.shown=null;draw();$('htBub').hidden=true;$('howto').classList.add('show');$('toStory').focus()});
 $('htClose').addEventListener('click',e=>{e.stopPropagation();$('howto').classList.remove('show')});
 $('copyLink').addEventListener('click',async e=>{e.stopPropagation();try{await navigator.clipboard.writeText(SHARE);toast('주소 복사 완료! 링크 스티커에 붙여 넣으세요')}catch(_){toast('주소: '+SHARE.replace('https://',''))}});
 $('toStory').addEventListener('click',e=>{
